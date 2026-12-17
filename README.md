@@ -1,7 +1,69 @@
 # NORATUN
 
+[![CI](https://github.com/yv993/noraTun-/actions/workflows/ci.yml/badge.svg)](https://github.com/yv993/noraTun-/actions/workflows/ci.yml)
+· **Live:** [noratun.vercel.app](https://noratun.vercel.app)
+· **59 Vitest tests** run in GitHub Actions with a typecheck and a production build on every push
+
 Residences across Armenia — a one-page site for apartments in Yerevan and
 houses in Dilijan, Sevan and Tsaghkadzor, plus a `/homes` catalogue.
+
+> A concept build with an original brand and no client. The phone, email and
+> address are placeholders, and the photographs are CGI.
+
+![Home page, desktop](docs/screens/home-desktop.jpg)
+
+| `/homes` catalogue: filters by place, typology and bedrooms, sorted by area | Home page on a phone (390 px) |
+| --- | --- |
+| ![Catalogue](docs/screens/catalogue-desktop.jpg) | ![Phone](docs/screens/home-phone.jpg) |
+
+## Lighthouse (live site, 16 Dec 2026)
+
+One Lighthouse 13.4 run per page, so expect a few points of noise.
+
+| Page | Device | Performance | Accessibility | Best practices | LCP | CLS |
+| --- | --- | --- | --- | --- | --- | --- |
+| `/` | desktop | 84 | 92 | 100 | 1.0 s | 0 |
+| `/` | mobile | 67 | 100 | 100 | 3.3 s | 0.001 |
+| `/homes` | desktop | 98 | 92 | 100 | 0.7 s | 0 |
+| `/homes` | mobile | 69 | 92 | 100 | 3.4 s | 0 |
+
+SEO scores 69 everywhere on purpose: the site is a concept, so it tells search
+engines not to index it (`NEXT_PUBLIC_SITE_URL` under Configuration below).
+
+**After week 2 (local production build, 17 Dec 2026, not the live site).**
+Measured with `next start` on this machine, one Lighthouse 13.4 run per page.
+Accessibility is now 100 on all four: the three ARIA findings and the
+`/homes` colour-contrast finding above are fixed. Performance on a local
+server is not comparable with the live numbers above, and mobile blocking
+time is not fixed.
+
+| Page | Device | Performance | Accessibility | Best practices | LCP | CLS |
+| --- | --- | --- | --- | --- | --- | --- |
+| `/` | desktop | 96 | 100 | 100 | 1.1 s | 0 |
+| `/` | mobile | 62 | 100 | 100 | 4.2 s | 0 |
+| `/homes` | desktop | 98 | 100 | 100 | 0.9 s | 0 |
+| `/homes` | mobile | 67 | 100 | 100 | 3.4 s | 0 |
+
+Still to fix: mobile blocking time (about 1.1 s in these runs, mostly the
+scroll choreography).
+
+## What this project shows
+
+- **Scroll choreography with a fallback.** GSAP ScrollTrigger and Lenis run
+  only at `(min-width: 861px) and (prefers-reduced-motion: no-preference)`.
+  Phones, reduced motion and no-JS get static stacks, and no content depends
+  on JavaScript to be seen.
+- **Images with no layout shift.** Every photograph is a self-hosted static
+  import with real dimensions and a blur placeholder. CLS is 0 on desktop.
+- **Tests where a failure would be silent.** These cover the enquiry form's bot
+  traps and rate limit, the "delivered" flag, the indexing gate, and a
+  round trip of all 17 listings through the admin's JSON.
+- **Component tests and shareable filters.** React Testing Library tests
+  drive the `/homes` filters the way a visitor does, and the filters live in
+  the URL (`/homes?place=dilijan&type=duplex&beds=3&sort=area-asc`), so a
+  filtered list can be linked, reloaded and returned to with Back.
+- **Security headers** on every response: X-Frame-Options, nosniff,
+  Referrer-Policy and Permissions-Policy.
 
 ## Stack
 

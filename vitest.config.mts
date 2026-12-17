@@ -30,12 +30,18 @@ const nextImageStub = (): Plugin => ({
 
 export default defineConfig({
   plugins: [nextImageStub()],
+  // tsconfig says jsx: "preserve" because Next compiles the JSX itself. Vite
+  // follows tsconfig and would hand raw JSX to its import analysis, so the
+  // component tests (tests/*.test.tsx) need it compiled here, React 19 style.
+  oxc: { jsx: { runtime: "automatic" } },
   resolve: {
     alias: { "@": fileURLToPath(new URL(".", import.meta.url)) },
   },
   test: {
+    // node by default; a component test opts into a DOM with its own
+    // `// @vitest-environment jsdom` docblock
     environment: "node",
-    include: ["tests/**/*.test.ts"],
+    include: ["tests/**/*.test.ts", "tests/**/*.test.tsx"],
     // Each suite stubs process.env and re-imports modules that read it at load
     // time (lib/site.ts). Without isolation those stubs would leak between
     // files and the failure would look like flakiness rather than a shared env.

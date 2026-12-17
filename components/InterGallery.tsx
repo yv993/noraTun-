@@ -248,6 +248,9 @@ export default function InterGallery() {
     <div
       className="n-igal"
       ref={root}
+      // a roledescription needs a role to describe: the carousel pattern's
+      // own, a labelled region (Lighthouse: aria-prohibited-attr on a bare div)
+      role="region"
       aria-roledescription="carousel"
       aria-label="Inside the homes"
     >

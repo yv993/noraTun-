@@ -49,8 +49,35 @@ export async function isSignedIn(): Promise<boolean> {
   return sameSecret(got, tokenFor(real));
 }
 
-export async function signIn(password: string): Promise<boolean> {
-  if (!checkPassword(password)) return false;
+// ATTEMPT LIMIT (security audit 2026-12-11, finding 7): a correct guess gets
+// GitHub-token writes, so wrong passwords are counted per client IP and in
+// total. 5 wrong per IP or 30 wrong overall in 15 minutes locks sign-in until
+// the window passes. In memory, per server instance: it slows guessing, it
+// is not a vault, so ADMIN_PASSWORD must still be long and random.
+const FAIL_WINDOW_MS = 15 * 60 * 1000;
+const MAX_FAILS_PER_IP = 5;
+const MAX_FAILS_TOTAL = 30;
+const fails = new Map<string, number[]>();
+const recentFails = (key: string, now: number) =>
+  (fails.get(key) ?? []).filter((t) => now - t < FAIL_WINDOW_MS);
+
+export function signInLocked(ip: string): boolean {
+  const now = Date.now();
+  return recentFails(ip, now).length >= MAX_FAILS_PER_IP || recentFails("*", now).length >= MAX_FAILS_TOTAL;
+}
+
+function noteFail(ip: string) {
+  const now = Date.now();
+  for (const key of [ip, "*"]) fails.set(key, [...recentFails(key, now), now]);
+  if (fails.size > 500) for (const [k, v] of fails) if (!v.length || now - v[v.length - 1] > FAIL_WINDOW_MS) fails.delete(k);
+}
+
+export async function signIn(password: string, ip = "unknown"): Promise<boolean> {
+  if (signInLocked(ip)) return false;
+  if (!checkPassword(password)) {
+    noteFail(ip);
+    return false;
+  }
   const jar = await cookies();
   jar.set(COOKIE, tokenFor(password), {
     httpOnly: true,

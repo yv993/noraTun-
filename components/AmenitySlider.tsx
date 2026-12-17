@@ -110,28 +110,34 @@ export default function AmenitySlider() {
           ))}
         </figure>
 
-        <div
-          className="n-amsl__tabs"
-          role="tablist"
-          aria-orientation="vertical"
-          aria-label={amenities.title}
-          ref={tabsRef}
-          onKeyDown={onKey}
-        >
+        {/* The box keeps its place and the hairline; the tablist inside it
+            holds the tabs ONLY. A tablist may own nothing but tabs, so the
+            live note sits beside it, not in it (Lighthouse:
+            aria-required-children). Tabs keep their offsetTop: the inner list
+            is not positioned, so their offsetParent is still this box. */}
+        <div className="n-amsl__tabs" ref={tabsRef}>
           <span className="n-amsl__line" aria-hidden="true" ref={lineRef} />
-          {items.map((a, i) => (
-            <button
-              type="button"
-              role="tab"
-              className="n-amsl__tab"
-              key={a.label}
-              aria-selected={i === idx}
-              tabIndex={i === idx ? 0 : -1}
-              onClick={() => setIdx(i)}
-            >
-              {a.label}
-            </button>
-          ))}
+          <div
+            className="n-amsl__tablist"
+            role="tablist"
+            aria-orientation="vertical"
+            aria-label={amenities.title}
+            onKeyDown={onKey}
+          >
+            {items.map((a, i) => (
+              <button
+                type="button"
+                role="tab"
+                className="n-amsl__tab"
+                key={a.label}
+                aria-selected={i === idx}
+                tabIndex={i === idx ? 0 : -1}
+                onClick={() => setIdx(i)}
+              >
+                {a.label}
+              </button>
+            ))}
+          </div>
           <p className="n-amsl__note" key={idx} aria-live="polite">
             {items[idx].note}
           </p>

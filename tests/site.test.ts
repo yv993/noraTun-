@@ -89,10 +89,15 @@ describe("the indexing gate", () => {
 
 describe("robots.txt agrees with the meta gate", () => {
   // the pair that contradicted each other in production
-  it("disallows everything when not indexable", async () => {
+  it("disallows everything when not indexable, except LinkedIn's preview bot", async () => {
     vi.resetModules();
     const robots = (await import("@/app/robots")).default();
-    expect(robots.rules).toEqual([{ userAgent: "*", disallow: "/" }]);
+    // LinkedInBot only builds the link preview when the site is shared on
+    // LinkedIn; it does not index. Every other robot is shut out.
+    expect(robots.rules).toEqual([
+      { userAgent: "LinkedInBot", allow: "/", disallow: ["/api/", "/admin/", "/admin"] },
+      { userAgent: "*", disallow: "/" },
+    ]);
   });
 
   it("allows crawling, minus /api and /admin, when indexable", async () => {

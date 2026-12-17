@@ -1,13 +1,31 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import {
+  Suspense,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import Image from "next/image";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Card } from "@/components/ui/HomeCard";
 import SiteFooter from "@/components/ui/SiteFooter";
 import { EV, track } from "@/lib/analytics";
 import { eInOut } from "@/lib/eases";
+import {
+  DEFAULT_FILTERS,
+  PLACES,
+  filtersFromParams,
+  filtersToQuery,
+  sameFilters,
+  type Beds,
+  type Filters,
+  type Place,
+} from "@/lib/homesQuery";
 import {
   brand,
   homesPage,
@@ -47,29 +65,63 @@ import {
 //   screenshot, using the reference's measured 8.1px/0.32em label style.
 // ============================================================================
 
-const PLACES = ["Yerevan", "Dilijan", "Sevan"] as const;
-type Place = (typeof PLACES)[number] | "all";
-type Beds = "any" | "1" | "2" | "3plus";
-type Sort = "relevant" | "smallest" | "largest";
+/** Reads the URL's search params and hands them up whenever they change: on
+ *  mount (a shared or reloaded link) and on back/forward. It is the ONLY part
+ *  of the page that reads them, inside its own Suspense boundary, so the
+ *  static prerender of /homes still carries the whole list in its HTML (a
+ *  useSearchParams higher up would turn the page into a client-only shell). */
+function FilterUrlSync({ onUrl }: { onUrl: (query: string) => void }) {
+  const query = useSearchParams().toString();
+  useEffect(() => onUrl(query), [query, onUrl]);
+  return null;
+}
 
 export default function HomesView() {
   const root = useRef<HTMLDivElement | null>(null);
-  const [place, setPlace] = useState<Place>("all");
-  const [typology, setTypology] = useState<Typology | "all">("all");
-  const [beds, setBeds] = useState<Beds>("any");
-  const [sort, setSort] = useState<Sort>("relevant");
+  const router = useRouter();
+  const pathname = usePathname() ?? "/homes";
+  // The filters live in state, so a tap answers at once; the URL follows
+  // (router.replace, no scroll, no new history entry per tap — Back leaves
+  // the catalogue as it always did, and coming Back to it restores the list).
+  const [filters, setFilters] = useState<Filters>(DEFAULT_FILTERS);
+  const { place, typology, beds, sort } = filters;
+  const current = useRef(filters);
+  current.current = filters;
+  // the query we last asked the router for, until the router reports it back
+  // — so an older URL still in flight cannot undo a newer tap
+  const pending = useRef<string | null>(null);
+  // a change that came FROM the URL must not jump the scroll (Back restores
+  // the reader's own position)
+  const fromUrl = useRef(false);
 
-  const dirty =
-    place !== "all" ||
-    typology !== "all" ||
-    beds !== "any" ||
-    sort !== "relevant";
-  const reset = () => {
-    setPlace("all");
-    setTypology("all");
-    setBeds("any");
-    setSort("relevant");
+  const commit = (patch: Partial<Filters>) => {
+    const next = { ...current.current, ...patch };
+    if (sameFilters(next, current.current)) return;
+    setFilters(next);
+    const now = window.location.search.replace(/^\?/, "");
+    const qs = filtersToQuery(next, now);
+    if (qs === now) return;
+    pending.current = qs;
+    router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
   };
+
+  const onUrl = useCallback((query: string) => {
+    const next = filtersFromParams(new URLSearchParams(query));
+    if (pending.current !== null) {
+      // our own write coming back clears the flag; anything older is stale
+      if (
+        sameFilters(next, filtersFromParams(new URLSearchParams(pending.current)))
+      )
+        pending.current = null;
+      return;
+    }
+    if (sameFilters(next, current.current)) return;
+    fromUrl.current = true;
+    setFilters(next);
+  }, []);
+
+  const dirty = !sameFilters(filters, DEFAULT_FILTERS);
+  const reset = () => commit(DEFAULT_FILTERS);
 
   const shown = useMemo(() => {
     const out = listings.filter(
@@ -137,10 +189,12 @@ export default function HomesView() {
       firstFilterRun.current = false;
       return;
     }
+    const jump = !fromUrl.current;
+    fromUrl.current = false;
     const grid = root.current?.querySelector<HTMLElement>(".hp-grid");
     if (!grid) return;
     const top = window.scrollY + grid.getBoundingClientRect().top - 76;
-    if (window.scrollY > top) {
+    if (jump && window.scrollY > top) {
       const lenis = (
         window as unknown as {
           __lenis?: { scrollTo: (t: number, o?: object) => void };
@@ -385,6 +439,9 @@ export default function HomesView() {
 
   return (
     <div className="hp" ref={root}>
+      <Suspense fallback={null}>
+        <FilterUrlSync onUrl={onUrl} />
+      </Suspense>
       {/* the reference's fixed side index — here it filters by place */}
       <nav className="hp-rail" aria-label="Places">
         {(
@@ -402,7 +459,7 @@ export default function HomesView() {
               aria-pressed={place === v}
               disabled={c === 0 && place !== v}
               onClick={() => {
-                setPlace(v);
+                commit({ place: v });
                 track(EV.filterUse, { facet: "place", value: String(v) });
               }}
             >
@@ -470,10 +527,11 @@ export default function HomesView() {
                 ))}
               </span>
             </h1>
-            <p
-              className="hp-title__count"
-              aria-label={`${listings.length} ${homesPage.title.toLowerCase()}`}
-            >
+            {/* a <p> cannot carry an aria-label (Lighthouse:
+                aria-prohibited-attr), so the spoken count is real text,
+                visually hidden, and the split digits stay hidden from AT */}
+            <p className="hp-title__count">
+              <span className="n-sr">{`${listings.length} ${homesPage.title.toLowerCase()}`}</span>
               <span aria-hidden="true">
                 {String(listings.length)
                   .split("")
@@ -507,7 +565,7 @@ export default function HomesView() {
                       className={typology === t ? "on" : ""}
                       aria-pressed={typology === t}
                       disabled={c === 0 && typology !== t}
-                      onClick={() => setTypology(t)}
+                      onClick={() => commit({ typology: t })}
                     >
                       {t === "all" ? homesPage.allLabel : t}
                       <i aria-hidden="true">{c}</i>
@@ -536,7 +594,7 @@ export default function HomesView() {
                       aria-pressed={beds === b.v}
                       disabled={c === 0 && beds !== b.v}
                       onClick={() => {
-                        setBeds(b.v);
+                        commit({ beds: b.v });
                         track(EV.filterUse, { facet: "beds", value: String(b.v) });
                       }}
                     >
@@ -563,7 +621,7 @@ export default function HomesView() {
                     type="button"
                     className={sort === s.v ? "on" : ""}
                     aria-pressed={sort === s.v}
-                    onClick={() => setSort(s.v)}
+                    onClick={() => commit({ sort: s.v })}
                   >
                     {s.label}
                   </button>

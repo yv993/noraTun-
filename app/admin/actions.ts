@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { headers } from "next/headers";
 import { isSignedIn, signIn, signOut } from "@/lib/adminAuth";
 import { loadStore, saveStore } from "@/lib/adminStore";
 import type { StoredHome } from "@/lib/overlay";
@@ -20,7 +21,9 @@ const guard = async () => {
 export async function loginAction(_prev: ActionState, form: FormData): Promise<ActionState> {
   const pw = String(form.get("password") ?? "");
   if (!pw) return { ok: false, message: "Enter the password." };
-  const ok = await signIn(pw);
+  const h = await headers();
+  const ip = h.get("x-forwarded-for")?.split(",")[0]?.trim() || h.get("x-real-ip") || "unknown";
+  const ok = await signIn(pw, ip);
   // The same message either way. "No password is configured" and "that
   // password is wrong" are different facts, and telling them apart is free
   // reconnaissance for anyone probing the form.

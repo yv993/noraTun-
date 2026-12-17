@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { BotanicalCrestIcon } from "@/components/ui/BotanicalCrestIcon";
 import SiteFooter from "@/components/ui/SiteFooter";
@@ -1012,7 +1012,17 @@ export default function HomeView() {
           </div>
 
           <div className="n-hero__fore">
-            <p className="n-hero__place">{hero.place}</p>
+            {/* each place keeps its trailing dot, so a phone that has to
+                wrap the line breaks it BETWEEN places, never before a dot.
+                The text reads exactly as before: segments joined by spaces. */}
+            <p className="n-hero__place">
+              {hero.place.split(" · ").map((p, i, all) => (
+                <Fragment key={p}>
+                  {i ? " " : ""}
+                  <span>{i < all.length - 1 ? `${p} ·` : p}</span>
+                </Fragment>
+              ))}
+            </p>
             <div className="n-hero__mark">
               <span className="w1">{brand.word1}</span>
               <span className="w2">{brand.word2}</span>

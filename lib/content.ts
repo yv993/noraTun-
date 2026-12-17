@@ -67,11 +67,10 @@ export const brand = {
   // every one of them 404s today. Replace the hrefs with the real profiles
   // before launch, or empty this array again and the rail disappears on its
   // own — every consumer still renders it conditionally.
-  social: [
-    { label: "LinkedIn", icon: "in", href: "https://www.linkedin.com/company/noratun" },
-    { label: "Facebook", icon: "fb", href: "https://www.facebook.com/noratun" },
-    { label: "Instagram", icon: "ig", href: "https://www.instagram.com/noratun" },
-  ] as Array<{ label: string; icon: string; href: string }>,
+  // 2026-12-14: emptied again (open-decisions: the three handles 404 or may
+  // belong to someone else). Put real, checked profiles here to bring the
+  // rail back.
+  social: [] as Array<{ label: string; icon: string; href: string }>,
 };
 
 // 1 · HERO — pinned. Two photographs of the same view, by day and by night,

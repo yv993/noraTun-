@@ -494,6 +494,42 @@ export default function Chrome() {
 
   return (
     <div className="n-chrome">
+      {/* The seal ring's words live HERE, outside the link, and the link draws
+          them with <use>. They are decoration (the ring was already
+          aria-hidden), but as text inside the <a> they counted as its visible
+          label, "NORATUN ARMENIA NORATUN", which the link's name "NORATUN"
+          does not contain (Lighthouse: label-content-name-mismatch). Drawn
+          through <use>, the link's own subtree has no text in it and its name
+          is simply its aria-label. The type is set inline because document
+          CSS does not reach into a <use> instance; fill inherits the seal's
+          colour through the <use>, so the dark/light flip still works. */}
+      <svg className="n-sr" aria-hidden="true" focusable="false">
+        <symbol id="n-seal-ring" viewBox="0 0 100 100">
+          <path
+            id="n-seal-arc"
+            d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"
+            fill="none"
+          />
+          {/* textLength = the ring's circumference (2π·38), so the words are
+              spread evenly all the way round instead of clipping at the seam */}
+          <text
+            textLength="238.7"
+            lengthAdjust="spacing"
+            fill="currentColor"
+            style={{
+              fontFamily: "var(--font-sans)",
+              fontWeight: 500,
+              fontSize: "8.5px",
+              letterSpacing: "0.06em",
+              textTransform: "uppercase",
+            }}
+          >
+            <textPath href="#n-seal-arc" startOffset="0%">
+              NORATUN · ARMENIA · NORATUN ·
+            </textPath>
+          </text>
+        </symbol>
+      </svg>
       {/* The seal is the site's home link. It used to point at #main, which
           exists on EVERY page (layout renders <main id="main">), so on /homes
           and a home's own page it only scrolled that page to its top and there
@@ -518,18 +554,7 @@ export default function Chrome() {
             div it is a pure compositor transform — 0 paints. */}
         <div className="n-seal__ring">
           <svg viewBox="0 0 100 100" aria-hidden="true">
-            <path
-              id="n-seal-arc"
-              d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"
-              fill="none"
-            />
-            {/* textLength = the ring's circumference (2π·38), so the words are
-                spread evenly all the way round instead of clipping at the seam */}
-            <text textLength="238.7" lengthAdjust="spacing">
-              <textPath href="#n-seal-arc" startOffset="0%">
-                NORATUN · ARMENIA · NORATUN ·
-              </textPath>
-            </text>
+            <use href="#n-seal-ring" />
           </svg>
         </div>
         <BotanicalCrestIcon className="n-seal__crest" />
@@ -548,6 +573,10 @@ export default function Chrome() {
           <span>
             <Wave text={navCta.lines[0]} />
           </span>
+          {/* a real space between the two lines: a flex container drops it
+              from layout, but text readers (and Lighthouse's
+              label-content-name-mismatch) read "Select a home", not
+              "Selecta home", which the aria-label did not contain */}{" "}
           <i aria-hidden="true" />
           <span>
             <Wave text={navCta.lines[1]} />

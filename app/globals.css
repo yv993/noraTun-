@@ -292,16 +292,10 @@ ol {
   color: #fff;
   filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.4));
 }
-/* the ring's words are spread to the exact circumference by textLength in
-   the markup, so the tracking here is a floor rather than the whole story */
-.n-seal text {
-  font-family: var(--font-sans);
-  font-weight: 500;
-  font-size: 8.5px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  fill: currentColor;
-}
+/* the ring's words (sans 500, 8.5px, 0.06em, uppercase, currentColor) are
+   set INLINE on the <symbol> in Chrome.tsx: the seal draws them through
+   <use>, and document CSS does not reach into a <use> instance. textLength
+   spreads them to the exact circumference, so the tracking is a floor. */
 @keyframes n-seal-spin {
   to {
     transform: rotate(1turn);
@@ -2559,6 +2553,12 @@ ol {
   justify-items: start;
   padding-left: 22px;
 }
+/* the tablist inside the box: tabs only, stacked as they were when they were
+   the box's own grid items (the note is the box's next item) */
+.n-amsl__tablist {
+  display: grid;
+  justify-items: start;
+}
 .n-amsl__line {
   position: absolute;
   left: 0;
@@ -3732,7 +3732,9 @@ ol {
   font-weight: 700;
   letter-spacing: 0.32em;
   text-transform: uppercase;
-  opacity: 0.6;
+  /* darkened, not faded: 60% opacity measured 4.36:1 on the cream
+     (Lighthouse color-contrast); 70% wine mixed into the cream is 6.0:1 */
+  color: color-mix(in srgb, var(--wine) 70%, var(--cream));
 }
 .hp-filter__opts {
   display: flex;
@@ -4095,29 +4097,37 @@ body:has(.hp) .n-nav__cta {
   text-transform: uppercase;
   color: var(--wine);
 }
+/* The idle chips are a darker ink, not a faded one: opacity 0.55 measured
+   3.74:1 on the cream (Lighthouse color-contrast, 2026-12-16). 74% wine into
+   the cream is 6.9:1 — the phone rail's own value — and the chosen chip
+   still steps up to full wine with its underline. */
 .hp-rail button {
   position: relative;
   background: none;
   border: 0;
   padding: 4px 0;
   cursor: pointer;
-  opacity: 0.55;
-  transition: opacity 220ms var(--ease);
+  color: color-mix(in srgb, var(--wine) 74%, var(--cream));
+  transition:
+    opacity 220ms var(--ease),
+    color 220ms var(--ease);
 }
 @media (hover: hover) and (pointer: fine) {
   .hp-rail button:hover {
-    opacity: 0.85;
+    color: color-mix(in srgb, var(--wine) 88%, var(--cream));
   }
 }
 .hp-rail button.on {
-  opacity: 1;
+  color: var(--wine);
 }
 /* the per-chip count: how many homes the tap would leave on screen */
 .hp-rail button > i,
 .hp-filter__opts button > i {
   font-style: normal;
   font-variant-numeric: tabular-nums;
-  opacity: 0.55;
+  /* 0.55 measured 3.74:1; 0.85 keeps the count a step quieter than its
+     label and above 4.5:1 even on an idle rail chip (74% x 0.85 ≈ 4.8:1) */
+  opacity: 0.85;
   margin-left: 0.5em;
   letter-spacing: 0.04em;
 }
@@ -4141,8 +4151,9 @@ body:has(.hp) .n-nav__cta {
   background: color-mix(in srgb, var(--wine) 30%, transparent);
   margin: 4px 0;
 }
+/* 0.45 opacity measured 2.82:1; 64% wine into the cream is ~5.0:1 */
 .hp-rail__soon {
-  opacity: 0.45;
+  color: color-mix(in srgb, var(--wine) 64%, var(--cream));
 }
 .hp-rail[data-off],
 .hp-panel[data-off] {
@@ -5242,11 +5253,16 @@ html:not(.js) .hd-panel + .hd-panel {
        or it fights the scrub and lags the reader's own scroll */
     opacity: 0;
   }
-  /* the copy is revealed by a scroll trigger that only runs where motion is
-     allowed; without it nothing ever reveals it, so it does not hold a row */
+  /* The copy is revealed by a scroll trigger that only runs where motion is
+     allowed, so under reduced motion it is never shown — but it still HOLDS
+     its 187px row. It used to be display: none here, which lifted the
+     figures to the top of the panel and under the fixed nav (MEASURED
+     2026-12-16 at 1440x900: "BEDROOMS 3" over the phone number and the
+     SELECT A HOME / CONTACT / BOOK A CALL links). Hidden, not removed, the
+     figures rest exactly where they do with motion on. */
   @media (prefers-reduced-motion: reduce) {
     .hd-lot__late {
-      display: none;
+      visibility: hidden;
     }
   }
   .hd-lot__late .hd-code {
@@ -6228,6 +6244,23 @@ html:not(.js) .hd-panel + .hd-panel {
     flex: none;
     text-align: center;
   }
+  /* At 12px / 0.16em the one-line place list is ~400px wide and ran off a
+     390px phone (it was nowrap, centred on left: 50%, whose shrink-to-fit
+     box is only half the screen). Here it spans the screen less 16px a side
+     and may wrap, balanced into two centred lines; each place is a nowrap
+     span carrying its own dot, so a break falls between places. Wider than
+     the line needs (a tablet, a landscape phone) it stays one line. */
+  .n-hero__place {
+    left: 16px;
+    right: 16px;
+    transform: none;
+    white-space: normal;
+    text-wrap: balance;
+    text-align: center;
+  }
+  .n-hero__place > span {
+    white-space: nowrap;
+  }
   .n-hero__place {
     font-size: 12px;
     letter-spacing: 0.16em;
@@ -6710,7 +6743,7 @@ html:not(.js) .hd-panel + .hd-panel {
   .hp-filter__label {
     font-size: 12px;
     letter-spacing: 0.16em;
-    opacity: 0.75;
+    color: color-mix(in srgb, var(--wine) 75%, var(--cream));
   }
   .hp-filter__opts button,
   .hp-filter__reset {
