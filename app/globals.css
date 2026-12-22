@@ -317,10 +317,10 @@ ol {
   gap: 2px;
   /* utility links: geometric sans, small, bold, widely tracked */
   font-family: var(--font-sans);
-  font-size: 10px;
+  font-size: 12px; /* 12px is the floor for text people use */
   font-weight: 700;
   line-height: 1.6;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   text-align: right;
   color: var(--wine);
@@ -343,6 +343,12 @@ ol {
   .n-nav > button:hover {
     opacity: 1;
     text-decoration: none; /* the roll is the hover, not an underline */
+  }
+}
+/* at 320 the 12px labels need tighter tracking to stay on one row of the pill */
+@media (max-width: 360px) {
+  .n-nav {
+    letter-spacing: 0.06em;
   }
 }
 /* the hairline lockup: two display lines split by a rule the width of the
@@ -524,9 +530,9 @@ ol {
 .n-sheet__list i {
   font-family: var(--font-sans);
   font-style: normal;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.12em;
   font-variant-numeric: tabular-nums;
   opacity: 0.55;
 }
@@ -547,9 +553,9 @@ ol {
   background: none;
   color: inherit;
   font-family: var(--font-sans);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   cursor: pointer;
 }
@@ -761,9 +767,9 @@ ol {
   left: 50%;
   transform: translateX(-50%);
   font-family: var(--font-sans);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 500;
-  letter-spacing: 0.24em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   white-space: nowrap;
   color: rgba(255, 255, 255, 0.75);
@@ -854,7 +860,7 @@ ol {
 /* bare words, no pills: the active one solid, the other at 40%, a short
    hairline between them */
 .n-hero__switch button {
-  padding: 10px 6px; /* keeps a ≥44px hit area around a 9.5px word */
+  padding: 10px 6px; /* keeps a ≥44px hit area around a 12px word */
   min-height: 44px;
   border: 0;
   border-radius: 0;
@@ -862,9 +868,9 @@ ol {
   color: #fff;
   opacity: 0.4;
   font-family: var(--font-sans);
-  font-size: 9.5px;
+  font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   text-shadow: var(--hero-shadow);
   transition: opacity 250ms var(--ease);
@@ -890,9 +896,9 @@ ol {
   z-index: 3;
   color: rgba(255, 255, 255, 0.75);
   font-family: var(--font-sans);
-  font-size: 8.5px;
+  font-size: 12px;
   font-weight: 500;
-  letter-spacing: 0.35em;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
   writing-mode: vertical-rl;
   text-shadow: var(--hero-shadow);
@@ -6270,7 +6276,7 @@ html:not(.js) .hd-panel + .hd-panel {
       0 2px 12px rgba(0, 25, 55, 0.45);
   }
   .n-hero__hint {
-    font-size: 11px;
+    font-size: 12px;
     letter-spacing: 0.22em;
     color: #fff;
     text-shadow:
@@ -7134,9 +7140,9 @@ html:not(.js) .n-loc__card {
 }
 .n-rail__num {
   font-family: var(--font-sans);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.25em;
+  letter-spacing: 0.12em;
   font-variant-numeric: tabular-nums;
   opacity: 0.8;
 }
@@ -7225,9 +7231,9 @@ html:not(.js) .n-loc__card {
 .n-rail__go .txt {
   writing-mode: vertical-rl;
   font-family: var(--font-sans);
-  font-size: 8.5px;
+  font-size: 12px;
   font-weight: 500;
-  letter-spacing: 0.35em;
+  letter-spacing: 0.22em;
   opacity: 0.75;
 }
 .n-rail__go svg {
