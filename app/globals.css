@@ -3734,9 +3734,9 @@ ol {
 }
 .hp-filter__label {
   font-family: var(--font-sans);
-  font-size: 8.5px;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.32em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   /* darkened, not faded: 60% opacity measured 4.36:1 on the cream
      (Lighthouse color-contrast); 70% wine mixed into the cream is 6.0:1 */
@@ -3757,9 +3757,9 @@ ol {
   color: inherit;
   cursor: pointer;
   font-family: var(--font-sans);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   white-space: nowrap;
   transition:
@@ -3790,9 +3790,9 @@ ol {
 .hp-count {
   margin-top: clamp(16px, 3vh, 28px);
   font-family: var(--font-sans);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.24em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
 }
 .hp-legend {
@@ -3875,12 +3875,23 @@ ol {
   color: var(--wine);
   cursor: pointer;
   font-family: var(--font-sans);
-  font-size: 9.9px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.048em;
   line-height: 1;
   text-transform: uppercase;
   transition: color 220ms var(--ease);
+}
+/* three narrow columns: the 12px labels stay on one line */
+@media (min-width: 861px) and (max-width: 1240px) {
+  .hp-card__ask {
+    padding-inline: 12px;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+  .hp-card .hp-card__typo {
+    letter-spacing: 0.03em;
+  }
 }
 .hp-card__ask::before {
   content: "";
@@ -3908,9 +3919,9 @@ ol {
 /* 8.1px / 700 / 0.32em — the reference's typology header */
 .hp-card__typo {
   font-family: var(--font-sans);
-  font-size: 8.5px;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.32em;
+  letter-spacing: 0.14em;
   line-height: 1.33;
   text-transform: uppercase;
 }
@@ -3918,9 +3929,9 @@ ol {
 .hp-card__completion,
 .hp-card__meta {
   font-family: var(--font-sans);
-  font-size: 8.5px;
+  font-size: 12px;
   font-weight: 400;
-  letter-spacing: 0.32em;
+  letter-spacing: 0.1em;
   line-height: 1.33;
   text-transform: uppercase;
   opacity: 0.72;
@@ -3958,7 +3969,7 @@ ol {
 /* 9.9px / 700 / 0.048em / lh 1.45 */
 .hp-card__sub {
   font-family: var(--font-sans);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.048em;
   line-height: 1.45;
@@ -3972,9 +3983,9 @@ ol {
   border-radius: 999px;
   background: color-mix(in srgb, var(--wine) 8%, transparent);
   font-family: var(--font-sans);
-  font-size: 8.5px;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.24em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 .hp-card[data-status="reserved"] .hp-card__status {
@@ -4026,9 +4037,9 @@ ol {
 }
 .fp figcaption {
   font-family: var(--font-sans);
-  font-size: 8.5px;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.32em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   opacity: 0.72;
 }
@@ -4097,9 +4108,9 @@ body:has(.hp) .n-nav__cta {
 .hp-rail button,
 .hp-rail__soon {
   font-family: var(--font-sans);
-  font-size: 9.5px;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--wine);
 }
@@ -4160,6 +4171,7 @@ body:has(.hp) .n-nav__cta {
 /* 0.45 opacity measured 2.82:1; 64% wine into the cream is ~5.0:1 */
 .hp-rail__soon {
   color: color-mix(in srgb, var(--wine) 64%, var(--cream));
+  max-width: 132px; /* two lines: on one it reaches the cards */
 }
 .hp-rail[data-off],
 .hp-panel[data-off] {
@@ -4204,9 +4216,9 @@ body:has(.hp) .n-nav__cta {
   cursor: pointer;
   text-decoration: none;
   font-family: var(--font-sans);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   opacity: 0.8;
   transition: opacity 200ms var(--ease);
@@ -6743,6 +6755,8 @@ html:not(.js) .hd-panel + .hd-panel {
   }
   .hp-rail__soon {
     font-size: 12px;
+    max-width: none;
+    white-space: nowrap;
     opacity: 1;
     color: color-mix(in srgb, var(--wine) 62%, var(--cream));
   }
@@ -6754,10 +6768,10 @@ html:not(.js) .hd-panel + .hd-panel {
   .hp-filter__opts button,
   .hp-filter__reset {
     min-height: 44px;
-    padding: 13px 16px;
+    padding: 13px 12px;
   }
   .hp-filter__opts {
-    gap: 10px;
+    gap: 8px;
   }
   /* the card's spec layer was 8.5px, its plan labels 9.07 / 7.90 */
   .hp-card__typo,
@@ -6765,8 +6779,8 @@ html:not(.js) .hd-panel + .hd-panel {
   .hp-card__meta,
   .hp-card__status,
   .fp figcaption {
-    font-size: 11px;
-    letter-spacing: 0.18em;
+    font-size: 12px;
+    letter-spacing: 0.14em;
   }
   .hp-card__meta {
     opacity: 0.82;
