@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import ConceptNote from "@/components/ui/ConceptNote";
 import { brand } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -12,26 +13,20 @@ export default function TermsPage() {
     <article className="n-legal">
       <h1>Terms of use</h1>
       <p>
-        This site presents homes that Noratun places in Armenia. Nothing on it is an offer capable of
-        acceptance: areas, availability and completion seasons are indicative and are confirmed only
-        in a written agreement for a specific home.
+        This site is a concept project by Vardan Sahakyan. NORATUN is not a real agency. The homes,
+        their areas, availability and completion dates are made up, and nothing here is for sale.
       </p>
 
       <h2>Accuracy</h2>
       <p>
-        We keep the site current by hand. If something here and something in a signed document ever
-        disagree, the signed document wins.
+        Do not rely on anything here when you buy, sell or rent a home. The towns are real; the
+        addresses, the phone number and the email address are not.
       </p>
 
       <h2>Imagery</h2>
       <p>
-        Photography illustrates the standard of finish and the character of each place; individual
-        homes differ. Photographs are licensed for this use.
-      </p>
-
-      <h2>Contact</h2>
-      <p>
-        Questions about these terms: <a href={`mailto:${brand.email}`}>{brand.email}</a>.
+        The pictures are stock photographs and computer-made images, and the plans are computer-made
+        study sheets. None of them shows a home for sale.
       </p>
 
       <div className="foot">
@@ -40,6 +35,7 @@ export default function TermsPage() {
         </span>
         <a href="/">Back to the site</a>
       </div>
+      <ConceptNote />
     </article>
   );
 }

@@ -1,5 +1,4 @@
 import { NextResponse } from "next/server";
-import { brand } from "@/lib/content";
 
 // Lead intake. No dependencies: validation is hand-written, the rate limit is
 // in-memory. Delivery is ENV-GATED and the response says which path it took, so
@@ -7,7 +6,7 @@ import { brand } from "@/lib/content";
 //
 //   RESEND_API_KEY + CONTACT_TO   → email via Resend
 //   CONTACT_WEBHOOK_URL           → POST the lead as JSON (Zapier, Make, Slack…)
-//   neither                       → logged server-side, delivered: false
+//   neither                       → nothing kept, delivered: false
 //
 // In-memory means per-instance and reset on redeploy. That is the right trade
 // for a brochure site: it stops a bored visitor, and a determined flood is the
@@ -51,12 +50,14 @@ function validate(body: Record<string, unknown>) {
   const errors: Record<string, string> = {};
   if (lead.name.length < 2) errors.name = "Please tell us your name.";
   if (!EMAIL.test(lead.email)) errors.email = "That email address doesn't look right.";
-  if (lead.message.length < 10) errors.message = "A sentence or two about the project, please.";
+  if (lead.message.length < 10) errors.message = "A sentence or two about the home you have in mind, please.";
   return { lead, errors };
 }
 
 async function deliver(lead: Lead, ua: string) {
-  const to = process.env.CONTACT_TO ?? brand.email;
+  // Both or nothing: the brand's own address is made up, so falling back to it
+  // would report "sent" for a message no person can ever read.
+  const to = process.env.CONTACT_TO?.trim();
   const text = [
     `Name:    ${lead.name}`,
     `Email:   ${lead.email}`,
@@ -67,7 +68,7 @@ async function deliver(lead: Lead, ua: string) {
     `— sent from the Noratun site · ${new Date().toISOString()} · ${ua.slice(0, 120)}`,
   ].join("\n");
 
-  if (process.env.RESEND_API_KEY) {
+  if (process.env.RESEND_API_KEY && to) {
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: {
@@ -75,7 +76,7 @@ async function deliver(lead: Lead, ua: string) {
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        from: process.env.CONTACT_FROM ?? `Noratun site <onboarding@resend.dev>`,
+        from: process.env.CONTACT_FROM?.trim() || `Noratun site <onboarding@resend.dev>`,
         to: [to],
         reply_to: lead.email,
         subject: `Call request from ${lead.name}`,
@@ -112,15 +113,13 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false, error: "Malformed request." }, { status: 400 });
   }
 
-  // honeypot — a field no human sees, so anything in it is a bot. Answer 200 so
-  // the bot learns nothing from the status code.
-  if (clean(body.company, 200)) return NextResponse.json({ ok: true, delivered: true });
+  // Validate before the bot traps: a quick tap on Send with empty fields is a
+  // person, and must see what is missing.
+  const { lead, errors } = validate(body);
 
-  // min-time — a real person cannot read four fields and submit in under 2s
-  const elapsed = Number(body.elapsed);
-  if (Number.isFinite(elapsed) && elapsed < 2000) {
-    return NextResponse.json({ ok: true, delivered: true });
-  }
+  // honeypot — a field no human sees, so anything in it is a bot. Answer 200,
+  // but never "delivered": an autofill can trip this too, and nothing was sent.
+  if (clean(body.company, 200)) return NextResponse.json({ ok: true, delivered: false });
 
   const ip =
     request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
@@ -133,9 +132,14 @@ export async function POST(request: Request) {
     );
   }
 
-  const { lead, errors } = validate(body);
   if (Object.keys(errors).length) {
     return NextResponse.json({ ok: false, errors }, { status: 422 });
+  }
+
+  // min-time — a real person cannot fill four fields and submit in under 2s
+  const elapsed = Number(body.elapsed);
+  if (Number.isFinite(elapsed) && elapsed < 2000) {
+    return NextResponse.json({ ok: true, delivered: false });
   }
 
   let delivered = false;
@@ -146,8 +150,9 @@ export async function POST(request: Request) {
   }
 
   if (!delivered) {
-    // nothing is configured (or the provider failed) — the lead must not vanish
-    console.info("[noratun/contact] UNDELIVERED LEAD", JSON.stringify(lead));
+    // The dialog tells the visitor that nothing was sent or saved, so nothing
+    // they typed may be written to the log either.
+    console.info("[noratun/contact] a message was not delivered (nothing configured, or the provider refused)");
   }
 
   return NextResponse.json({ ok: true, delivered });

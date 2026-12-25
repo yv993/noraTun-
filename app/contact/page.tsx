@@ -1,45 +1,24 @@
 import type { Metadata } from "next";
 import ContactView from "@/components/ContactView";
-import { brand, contact, footer } from "@/lib/content";
-import { abs, site } from "@/lib/site";
+import { brand } from "@/lib/content";
+import { abs, ogImages } from "@/lib/site";
+
+const description =
+  "The contact page of NORATUN, a concept site by Vardan Sahakyan. NORATUN is not a real agency; the phone, email and address are made up.";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: `Talk to ${site.name}: ${brand.phone}, ${brand.email}, or the sales office at ${brand.office}.`,
+  description,
   alternates: { canonical: abs("/contact") },
   openGraph: {
     title: `Contact — ${brand.full}`,
-    description: contact.lead,
+    description,
     url: abs("/contact"),
+    images: ogImages,
   },
 };
 
 export default function ContactPage() {
-  // Only what the page itself states. No opening hours in the schema that the
-  // page does not print, and no geo the site has never measured.
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "RealEstateAgent",
-    name: brand.full,
-    url: abs("/contact"),
-    telephone: brand.phone,
-    email: brand.email,
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: footer.office[0],
-      addressLocality: "Yerevan",
-      addressCountry: "AM",
-    },
-    areaServed: ["Yerevan", "Dilijan", "Sevan", "Tsaghkadzor"],
-  };
-
-  return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
-      <ContactView />
-    </>
-  );
+  // no business in the structured data: the contacts on this page are made up
+  return <ContactView />;
 }

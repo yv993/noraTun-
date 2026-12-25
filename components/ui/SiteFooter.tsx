@@ -3,6 +3,7 @@
 import { Fragment, useEffect, useRef } from "react";
 import gsap from "gsap";
 import { BotanicalCrestIcon } from "@/components/ui/BotanicalCrestIcon";
+import ConceptNote from "@/components/ui/ConceptNote";
 import { brand, footer } from "@/lib/content";
 
 // ============================================================================
@@ -148,6 +149,7 @@ export default function SiteFooter({ id }: { id?: string }) {
             </a>
           </div>
         </div>
+        <ConceptNote />
       </div>
     </footer>
   );

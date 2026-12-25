@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { EV, track } from "@/lib/analytics";
+import ConceptNote from "@/components/ui/ConceptNote";
 import { brand, callModal, chapters, nav, navCta } from "@/lib/content";
 import type Lenis from "lenis";
 import { under } from "@/lib/under";
@@ -409,6 +410,7 @@ export default function Chrome() {
   }, [open]);
 
   const done = state === "sent" || state === "logged";
+  const result = state === "sent" ? callModal.ok.sent : callModal.ok.logged;
   // the form it replaced held the focus; move it on rather than dropping it
   useEffect(() => {
     if (done) doneBtn.current?.focus({ preventScroll: true });
@@ -455,8 +457,8 @@ export default function Chrome() {
       }
       setState(data.delivered ? "sent" : "logged");
       // two separate events on purpose. `ask_undelivered` firing at all means
-      // leads are only reaching the server log — it is the alarm for "the
-      // delivery env vars were never set", which is otherwise invisible.
+      // messages reach nobody — it is the alarm for "the delivery env vars
+      // were never set", which is otherwise invisible.
       track(data.delivered ? EV.askSent : EV.askUndelivered, { about: about || "general" });
       form.reset();
     } catch {
@@ -732,7 +734,7 @@ export default function Chrome() {
                 {done ? callModal.ok.script : callModal.script}
               </h2>
               <p className="n-dlg__lead n-dlg__stage">
-                {done ? callModal.ok.when : callModal.lead}
+                {done ? result.when : callModal.lead}
               </p>
             </div>
 
@@ -759,21 +761,10 @@ export default function Chrome() {
             {/* RIGHT — the four fields, or, once it is away, the answer */}
             {done ? (
               <div className="n-dlg__done" role="status">
-                <p className="n-dlg__done-lead">{callModal.ok.lead}</p>
+                <p className="n-dlg__done-lead">{result.lead}</p>
                 {about && (
                   <p className="n-dlg__done-about">
                     {callModal.ok.aboutLabel} <em>{about}</em>
-                  </p>
-                )}
-                {/* HONEST: "logged" means the endpoint stored it but call-back
-                    delivery is not switched on for this build, so the visitor
-                    is told, and given the number rather than a promise. */}
-                {state === "logged" && (
-                  <p className="n-dlg__warn">
-                    {callModal.okUndelivered}{" "}
-                    <a href={`tel:${brand.phone.replace(/[^\d+]/g, "")}`}>
-                      {brand.phone}
-                    </a>
                   </p>
                 )}
                 <button
@@ -789,10 +780,7 @@ export default function Chrome() {
               <form className="n-dlg__form" onSubmit={send} noValidate>
                 {state === "error" && (
                   <p className="n-dlg__warn" role="alert">
-                    {callModal.failed}{" "}
-                    <a href={`tel:${brand.phone.replace(/[^\d+]/g, "")}`}>
-                      {brand.phone}
-                    </a>
+                    {callModal.failed}
                   </p>
                 )}
                 {errors.form && (
@@ -917,6 +905,7 @@ export default function Chrome() {
                     {state === "sending" ? callModal.sending : callModal.send}
                   </button>
                 </div>
+                <ConceptNote form />
               </form>
             )}
           </div>

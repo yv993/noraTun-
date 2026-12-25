@@ -34,10 +34,10 @@ export const site = {
     Boolean(canonical?.startsWith("https://") && !canonical.includes("localhost")) &&
     process.env.VERCEL_ENV !== "preview",
   name: "NORATUN",
-  legalName: "Noratun — residences across Armenia",
-  title: "NORATUN — houses & apartments in Yerevan, Dilijan, Sevan, Tsaghkadzor",
+  legalName: "NORATUN — a concept site for homes across Armenia",
+  title: "NORATUN — a concept site for homes in Yerevan, Dilijan and Sevan",
   description:
-    "«Նոր տուն» — a new house. Apartments in Yerevan and houses in Dilijan, Sevan and Tsaghkadzor, checked and placed by one small team.",
+    "«Նոր տուն» — a new house. A concept site for a home sales agency in Armenia, designed and built by Vardan Sahakyan. The homes are made up.",
   locale: "en_US",
   lang: "en",
   city: "Yerevan",
@@ -46,3 +46,9 @@ export const site = {
 };
 
 export const abs = (path = "/") => new URL(path, site.url).toString();
+
+// A page that sets its own openGraph block loses the layout's picture, so every
+// one names it again: a shared link without a picture looks broken.
+export const ogImages = [
+  { url: "/opengraph-image.png", width: 1200, height: 630, alt: site.legalName },
+];

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import ConceptNote from "@/components/ui/ConceptNote";
 import { brand } from "@/lib/content";
 import { site } from "@/lib/site";
 
@@ -15,30 +16,38 @@ export default function PrivacyPage() {
     <article className="n-legal">
       <h1>What we collect</h1>
       <p>
-        Short version: nothing, until you ask us to call you. This site sets no cookies and runs no
+        Short version: almost nothing. NORATUN is a concept project, not an agency. This site sets no cookies and runs no
         analytics or advertising scripts — which is why nothing asked for your consent when you
         arrived.
       </p>
 
       <h2>The call-back form</h2>
       <p>
-        If you request a call we receive the name, phone number, email and message you type, plus the
-        date and your browser&rsquo;s user-agent string. We use it to call you back about homes and
-        for nothing else. It is not sold and it does not join a mailing list — there is no mailing
-        list.
+        The form checks what you type and then tells you what happened. If it says that nothing was
+        sent, nothing was sent and nothing was saved. If it says that your message was sent, it went
+        to Vardan Sahakyan with the name, phone number, email address and text you typed, the date
+        and your browser&rsquo;s user-agent string, and it is used only to answer you.
       </p>
-      <p>We keep enquiry correspondence while a conversation is live and delete it within two years of the last reply.</p>
+      <p>
+        To stop floods, the server remembers your IP address in its memory for about ten minutes. It
+        is not written to a file or a database.
+      </p>
+      <p>
+        If a page breaks, your browser sends a short error report — the page, the error text and the
+        browser&rsquo;s name — so it can be fixed.
+      </p>
 
       <h2>Photographs and fonts</h2>
       <p>
-        Fonts and photography are served from this site itself. No third-party host sees your visit
-        through us.
+        Fonts and pictures are served from this site itself, so no other host sees your visit through
+        us. The pictures are stock photographs and computer-made images. None of them shows a home
+        for sale.
       </p>
 
-      <h2>Your requests</h2>
+      <h2>Changes</h2>
       <p>
-        Write to <a href={`mailto:${brand.email}`}>{brand.email}</a> and we will send, correct or
-        delete anything we hold about you within a working week.
+        If this site ever gains analytics, a booking system or any other data collection, this page
+        changes first.
       </p>
 
       <div className="foot">
@@ -47,6 +56,7 @@ export default function PrivacyPage() {
         </span>
         <a href="/">Back to the site</a>
       </div>
+      <ConceptNote />
     </article>
   );
 }

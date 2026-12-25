@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import HomeDetailView from "@/components/HomeDetailView";
 import { brand, homesPage, listings } from "@/lib/content";
-import { abs } from "@/lib/site";
+import { abs, ogImages } from "@/lib/site";
 
 type Params = { params: Promise<{ id: string }> };
 
@@ -43,7 +43,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const f = facts(l);
   const title = `${l.name} — ${f ? `${f}, ` : ""}${l.place}`;
   const description = clip(
-    `${l.typology} in ${l.place}.${f ? ` ${f}.` : ""} ${l.description}`,
+    `A made-up home on a concept site. ${l.typology} in ${l.place}.${f ? ` ${f}.` : ""} ${l.description}`,
   );
   return {
     title,
@@ -53,6 +53,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
       title: `${title} — ${brand.full}`,
       description,
       url: abs(`/homes/${l.id}`),
+      images: ogImages,
     },
   };
 }
@@ -74,39 +75,8 @@ export default async function HomePage({ params }: Params) {
     .sort((a, b) => rank(a) - rank(b) || a.code.localeCompare(b.code))
     .slice(0, 6);
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Residence",
-    name: l.name,
-    identifier: l.code,
-    url: abs(`/homes/${l.id}`),
-    description: l.description,
-    // the structured data carries exactly what the sheet gives, nothing more
-    ...(l.bedrooms != null
-      ? { numberOfRooms: l.bedrooms, numberOfBedrooms: l.bedrooms }
-      : {}),
-    ...(l.area != null
-      ? {
-          floorSize: {
-            "@type": "QuantitativeValue",
-            value: l.area,
-            unitCode: "MTK",
-          },
-        }
-      : {}),
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: l.place,
-      addressCountry: "AM",
-    },
-    accommodationCategory: l.typology,
-    provider: {
-      "@type": "RealEstateAgent",
-      name: brand.full,
-      telephone: brand.phone,
-      url: abs("/"),
-    },
-  };
+  // no Residence in the structured data: the home is made up, and a search
+  // engine must not list it as one that stands in a real town
 
   // the same trail the rail down the left margin shows
   const crumbsLd = {
@@ -127,10 +97,6 @@ export default async function HomePage({ params }: Params) {
   return (
     <>
       <HomeDetailView listing={l} similar={similar} />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbsLd) }}

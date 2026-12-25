@@ -56,9 +56,10 @@ export const brand = {
   script: "Hayastan",
   meaning: "«նոր տուն» — a new house",
   tagline: "Residences across Armenia",
-  phone: "+374 10 24 24 24",
-  email: "hello@noratun.am",
-  office: "12 Saryan Street, Yerevan 0002, Armenia",
+  phone: "+374 00 000 000",
+  // .example is reserved (RFC 2606), so this can never be a stranger's mailbox
+  email: "hello@noratun.example",
+  office: "Example Street 00, Yerevan, Armenia",
   year: "2026",
   // ⚠ PLACEHOLDERS. This list was empty on purpose — "no dead links ship" —
   // and the contact map's social rail was asked for, which is the one surface
@@ -71,6 +72,15 @@ export const brand = {
   // belong to someone else). Put real, checked profiles here to bring the
   // rail back.
   social: [] as Array<{ label: string; icon: string; href: string }>,
+};
+
+// THE HONEST LINE. NORATUN is a concept: no agency, no homes for sale. It
+// stands in the footer of EVERY page and beside the contact form.
+export const conceptNote = {
+  note: "Concept project by Vardan Sahakyan. NORATUN is not a real agency; the homes, areas and contacts are made up.",
+  pictures:
+    "Pictures: stock photographs and computer-made images. None of them shows a home for sale.",
+  form: "This is a concept project by Vardan Sahakyan. NORATUN is not a real agency, so please do not send anything private.",
 };
 
 // 1 · HERO — pinned. Two photographs of the same view, by day and by night,
@@ -186,7 +196,7 @@ export const concept = {
     "THEIR WATER AND THEIR QUIET, AND HELD",
     "TO THE SAME BUILDING STANDARD IN EACH.",
   ],
-  side: "We are not a developer. We take a small number of addresses each year, check them the way we would check a house for our own family — title, structure, water, winter access, the neighbours — and place them with people who intend to stay. If an address does not pass, it does not reach this page.",
+  side: "The idea behind NORATUN: a short list instead of a long one. A small number of addresses, looked at the way you would look at a house for your own family — title, structure, water, winter access, the neighbours — for people who intend to stay.",
   img: phTerrace,
   alt: "A planted roof terrace with a long cushioned bench and timber tables",
 };
@@ -316,13 +326,13 @@ export const amenities = {
       label: "Winter access",
       x: "58%",
       y: "62%",
-      note: "Cleared road agreements in writing before we place a single home.",
+      note: "A road that is cleared before the first car has to leave.",
     },
     {
       label: "Heat that holds",
       x: "85%",
       y: "58%",
-      note: "Underfloor throughout, and insulation checked against the invoice.",
+      note: "Underfloor throughout, and walls insulated for a highland winter.",
     },
     {
       label: "Parking and charging",
@@ -422,7 +432,7 @@ export const architecture = {
     src: phPlaceComplex,
     alt: "Terraced stone houses stepping up a hillside, balconies hung with wisteria and bougainvillea over planted gardens and water",
   },
-  copy: "Each address is drawn by an Armenian practice we have worked with before, to a brief we write with the buyers already on the list. Contemporary lines, local stone, and a roofline that does not argue with the ridge behind it.",
+  copy: "Contemporary lines, local stone, and a roofline that does not argue with the ridge behind it.",
   images: [
     { src: phStair, alt: "A cream plaster stair rising into soft light" },
     {
@@ -432,18 +442,18 @@ export const architecture = {
   ],
   // the credits screen: each line opens one line of fact beneath it
   credits: [
-    { label: "Developer", info: "Noratun LLC, registered in Yerevan." },
+    { label: "Concept & build", info: "Vardan Sahakyan, Yerevan." },
     {
-      label: "Sales & placement",
-      info: "Handled in house, never through a third-party agency.",
+      label: "Homes & plans",
+      info: "Made up for this concept. Nothing here is for sale.",
     },
     {
-      label: "Licence obtained",
-      info: "Registered with the state cadastre of Armenia.",
+      label: "Pictures",
+      info: "Stock photographs and computer-made images.",
     },
     {
       label: "2026",
-      info: "The current release. The next one opens each spring.",
+      info: "A concept project, not a real agency.",
     },
   ],
 };
@@ -464,7 +474,7 @@ export const cta = {
   lines: ["A CALL IS ENOUGH", "TO KNOW WHICH"],
   script: "of the four",
   tail: "SUITS YOU",
-  copy: "Fifteen minutes on the phone settles more than a week of listings: which of the four places fits how you actually live, what a realistic budget reaches there, and what is genuinely available this season.",
+  copy: "Fifteen minutes on the phone settles more than a week of listings: which of the four places fits how you actually live, how much house you need there, and which home to look at first.",
   button: "Book a call",
   img: phTerrace,
   alt: "A roof terrace with a long bench and low timber tables",
@@ -508,7 +518,7 @@ export const contact = {
     label: "Sales office",
     // The plate that sits over the drawing, with the seal on its right and a
     // pointer under it aimed at the office's own block.
-    plate: { label: "Sales office", hours: "Daily 09:00 – 21:00" },
+    plate: { label: "Sales office", hours: "Daily 09:00 – 19:00" },
     orb: { label: ["Book a call", "now"] },
     // The reference pins local landmarks on its plan. Pinning OUR OWN
     // collections instead says something the visitor can act on — which part
@@ -529,7 +539,7 @@ export const contact = {
   court: {
     img: phContactCourt,
     alt: "A walled courtyard in pale stone — a low built-in sofa under bougainvillea spilling over the parapet, a young tree in white gravel, a brass lantern on the wall and a stone water basin beside a cane chair",
-    caption: "The courtyard at 12 Saryan Street",
+    caption: "The courtyard",
   },
 };
 
@@ -538,7 +548,7 @@ export const footer = {
   toTop: "To top",
   officeLabel: "Sales office",
   // set on two lines, as the reference sets its own address
-  office: ["12 Saryan Street, 0002", "Yerevan, Armenia"],
+  office: ["Example Street 00", "Yerevan, Armenia"],
   rights: "All rights reserved",
   contactLabel: "Contact",
   legal: [
@@ -547,15 +557,14 @@ export const footer = {
   ],
 };
 
-// The contact dialog — same honesty rules as every other build here: with no
-// delivery configured the endpoint says so and the dialog offers the phone.
+// The contact dialog — same honesty rules as every other build here: it says
+// what happened to the message, and promises nothing that will not happen.
 export const callModal = {
   // The reference's dialog opens with ONE line, set in the script face, and
-  // nothing above it — no kicker, no headline. The promise underneath is the
-  // same one the delivered state makes, so the dialog cannot say one thing
-  // before you send and another after.
+  // nothing above it — no kicker, no headline. No call-back is promised:
+  // there is no sales office to make it.
   script: "Book a call",
-  lead: "Leave your details and we will call you back within one working day.",
+  lead: "Leave your details and say which home or place you are asking about.",
   fields: {
     name: "Name",
     phone: "Phone",
@@ -569,20 +578,25 @@ export const callModal = {
   // the send. Submitting IS the agreement, and the policy is one tap away.
   agree: "By submitting, you agree to our",
   privacy: "Privacy policy",
-  okDelivered: "Thank you — we have it. We call back within one working day.",
   // The delivered state takes over the whole window rather than adding a line
   // above the form: the same lake ground, the same script face, the same seal
   // — only the right-hand column changes, from the four fields to this.
   ok: {
     script: "Thank you",
-    lead: "We have your request.",
-    when: "We call back within one working day.",
+    // `sent`: a real mailbox accepted it. `logged`: nothing was set up to
+    // receive it, so nothing left this site and nothing was kept.
+    sent: {
+      lead: "Your message was sent.",
+      when: "It went to Vardan Sahakyan, who made this concept site.",
+    },
+    logged: {
+      lead: "The form works, but nothing was sent.",
+      when: "This is a concept site, not a real agency. Your message was not saved.",
+    },
     aboutLabel: "Your message was about",
     done: "Close",
   },
-  okUndelivered:
-    "Saved, but call-back delivery isn't switched on for this build yet — please reach us directly so nothing is lost:",
-  failed: "That didn't send. Please reach us directly:",
+  failed: "That didn't send. Please try again in a minute.",
   fix: "Some details still need attention:",
   close: "Close",
 };
@@ -735,7 +749,7 @@ export const homesPage = {
   intro: [
     {
       title: "Boutique by count",
-      copy: "Every address we take on is under thirty homes. The list you are reading is the whole of it — not a selection from a larger stock.",
+      copy: "Seventeen homes and no more. The list you are reading is the whole of it, short enough to read in one sitting.",
     },
     {
       title: "Built to stay",
@@ -747,7 +761,7 @@ export const homesPage = {
     },
   ],
   legend:
-    "The plans are the architect's study sheets, cut to the drawing. An area is the sum of the rooms numbered on that sheet, garages and terraces aside — where a sheet numbers too few of its rooms, no total is shown.",
+    "The plans are computer-made study sheets, cut to the drawing; the homes are made up. An area is the sum of the rooms numbered on that sheet, garages and terraces aside — where a sheet numbers too few of its rooms, no total is shown.",
   typologyLabel: "Typology",
   bedsLabel: "Bedrooms",
   sortLabel: "Sort by",
@@ -765,7 +779,7 @@ export const homesPage = {
   soon: "Tsaghkadzor — soon",
   shown: (n: number, total: number) => `${n} of ${total} homes shown`,
   empty:
-    "Nothing matches that mix — loosen a filter, or call us: the list moves weekly.",
+    "Nothing matches that mix — loosen a filter, or start again with Reset.",
   ask: "Ask about",
   statusLabel: { available: "Available", reserved: "Reserved" },
   // the sticky side panel
@@ -801,7 +815,7 @@ export const homesPage = {
     galleryLabel: "The finish",
     callLabel: "Ask about this home",
     callCopy:
-      "Fifteen minutes on the phone settles whether this one fits how you actually live — and what else is coming to the list.",
+      "Fifteen minutes on the phone settles whether this one fits how you actually live, and which other home is worth a look.",
     spec: {
       code: "Reference",
       typology: "Typology",
@@ -837,11 +851,11 @@ export const homesPage = {
     },
   ],
   tail: {
-    running: "THE LIST MOVES WEEKLY — RESERVED HOMES RETURN, NEW ONES ARRIVE",
+    running: "SEVENTEEN HOMES ON ONE LIST — TOWN, FOREST AND LAKE",
     lines: ["IF THE RIGHT ONE", "IS NOT HERE TODAY,"],
     script: "it may be",
     tailWord: "HERE FRIDAY.",
-    copy: "Fifteen minutes on the phone settles which of the places fits how you live — and what is genuinely coming to the list next.",
+    copy: "Fifteen minutes on the phone settles which of the places fits how you live, and which home to look at first.",
     button: "Book a call",
     back: "The four collections",
     img: phTailColonnade,

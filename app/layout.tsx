@@ -10,7 +10,6 @@ import Analytics from "@/components/Analytics";
 import Chrome from "@/components/Chrome";
 import Telemetry from "@/components/Telemetry";
 import SmoothScroll from "@/components/SmoothScroll";
-import { brand } from "@/lib/content";
 import { abs, site } from "@/lib/site";
 
 // The typographic set, exposed as CSS variables on <html>:
@@ -114,23 +113,16 @@ export default function RootLayout({
   // .js before first paint gates motion-only CSS away from no-JS visitors
   const jsFlag = `document.documentElement.classList.add('js');`;
 
+  // a WebSite, not a RealEstateAgent: there is no agency to hand to a search
+  // engine as a real business with a phone and an address
   const orgLd = {
     "@context": "https://schema.org",
-    "@type": "RealEstateAgent",
+    "@type": "WebSite",
     "@id": abs("/#noratun"),
-    name: site.legalName,
-    alternateName: site.name,
+    name: site.name,
     description: site.description,
     url: site.url,
-    telephone: brand.phone,
-    email: `mailto:${brand.email}`,
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: brand.office,
-      addressLocality: site.city,
-      addressCountry: site.country,
-    },
-    areaServed: ["Yerevan", "Dilijan", "Sevan", "Tsaghkadzor"],
+    creator: { "@type": "Person", name: "Vardan Sahakyan" },
   };
 
   return (

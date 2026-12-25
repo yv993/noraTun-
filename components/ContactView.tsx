@@ -6,6 +6,7 @@ import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { brand, contact } from "@/lib/content";
+import ConceptNote from "@/components/ui/ConceptNote";
 import SiteFooter from "@/components/ui/SiteFooter";
 
 // ============================================================================
@@ -254,6 +255,7 @@ export default function ContactView() {
         </div>
 
         <p className="n-ct__hours">{contact.hours}</p>
+        <ConceptNote form />
       </section>
 
       {/* The rail and the orb sit OUTSIDE the figure. The figure is a fixed

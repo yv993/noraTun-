@@ -12,7 +12,7 @@ import { reportError } from "@/lib/report";
 // It replaces <html> entirely, so nothing from the layout is available:
 // no fonts, no globals.css, no chrome. Everything here is inline and
 // self-contained on purpose, and it says only what is true — the page could
-// not be drawn, and here is the phone number, which works regardless.
+// not be drawn, and this is a concept site (the note is repeated by hand).
 export default function GlobalError({
   error,
   reset,
@@ -47,7 +47,7 @@ export default function GlobalError({
           style={{
             margin: 0,
             fontFamily: "system-ui, sans-serif",
-            fontSize: 10,
+            fontSize: 12,
             fontWeight: 700,
             letterSpacing: "0.32em",
             textTransform: "uppercase",
@@ -80,7 +80,7 @@ export default function GlobalError({
           }}
         >
           Something failed before the site could load. Trying again usually
-          fixes it — and the phone works either way.
+          fixes it.
         </p>
         <p style={{ margin: 0, display: "flex", gap: 14, justifyContent: "center", flexWrap: "wrap" }}>
           <button
@@ -95,7 +95,7 @@ export default function GlobalError({
               color: "inherit",
               cursor: "pointer",
               fontFamily: "system-ui, sans-serif",
-              fontSize: 11,
+              fontSize: 12,
               fontWeight: 700,
               letterSpacing: "0.14em",
               textTransform: "uppercase",
@@ -104,7 +104,7 @@ export default function GlobalError({
             Try again
           </button>
           <a
-            href="tel:+37410242424"
+            href="/"
             style={{
               display: "inline-flex",
               alignItems: "center",
@@ -115,14 +115,26 @@ export default function GlobalError({
               color: "inherit",
               textDecoration: "none",
               fontFamily: "system-ui, sans-serif",
-              fontSize: 11,
+              fontSize: 12,
               fontWeight: 700,
               letterSpacing: "0.14em",
               textTransform: "uppercase",
             }}
           >
-            +374 10 24 24 24
+            The homes
           </a>
+        </p>
+        <p
+          style={{
+            margin: "0 auto",
+            maxWidth: "52ch",
+            fontFamily: "system-ui, sans-serif",
+            fontSize: 13,
+            lineHeight: 1.55,
+          }}
+        >
+          Concept project by Vardan Sahakyan. NORATUN is not a real agency; the
+          homes, areas and contacts are made up.
         </p>
       </body>
     </html>

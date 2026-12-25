@@ -77,18 +77,24 @@ describe("validation", () => {
   });
 });
 
-describe("bot traps answer 200 so the bot learns nothing", () => {
+describe("bot traps answer 200 but never claim a delivery", () => {
   it("swallows a filled honeypot", async () => {
     const res = await post({ ...good, company: "Acme SEO Ltd" }, freshIp());
     expect(res.status).toBe(200);
-    // claims delivered, delivers nothing — that is the point of the trap
-    expect(await res.json()).toMatchObject({ ok: true, delivered: true });
+    // an autofill can trip the trap for a real person, so the answer must not
+    // say "sent" when nothing was
+    expect(await res.json()).toMatchObject({ ok: true, delivered: false });
   });
 
   it("swallows a submit faster than a human could type", async () => {
     const res = await post({ ...good, elapsed: 300 }, freshIp());
     expect(res.status).toBe(200);
-    expect(await res.json()).toMatchObject({ delivered: true });
+    expect(await res.json()).toMatchObject({ delivered: false });
+  });
+
+  it("shows the missing fields on a quick tap with an empty form", async () => {
+    const res = await post({ elapsed: 300 }, freshIp());
+    expect(res.status).toBe(422);
   });
 
   it("does NOT swallow a submit with no timing information", async () => {
@@ -122,8 +128,8 @@ describe("rate limit", () => {
 describe("delivery honesty", () => {
   it("reports delivered:false when nothing is configured", async () => {
     const res = await post(good, freshIp());
-    // the dialog reads this flag to decide whether to promise a call back or
-    // offer the phone number instead — it must never be optimistic
+    // the dialog reads this flag to decide whether to say "sent" or "nothing
+    // was sent" — it must never be optimistic
     expect(await res.json()).toEqual({ ok: true, delivered: false });
   });
 
