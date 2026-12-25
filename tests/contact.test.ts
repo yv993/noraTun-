@@ -117,6 +117,12 @@ describe("rate limit", () => {
     expect(sixth.headers.get("Retry-After")).toBe("600");
   });
 
+  it("does not count typing mistakes, so a person is never locked out by them", async () => {
+    const ip = freshIp();
+    for (let i = 0; i < 8; i++) expect((await post({ ...good, name: "" }, ip)).status).toBe(422);
+    expect((await post(good, ip)).status).toBe(200);
+  });
+
   it("limits per ip, so one flooder cannot lock out everyone else", async () => {
     const flooder = freshIp();
     for (let i = 0; i < 6; i++) await post(good, flooder);

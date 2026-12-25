@@ -121,6 +121,12 @@ export async function POST(request: Request) {
   // but never "delivered": an autofill can trip this too, and nothing was sent.
   if (clean(body.company, 200)) return NextResponse.json({ ok: true, delivered: false });
 
+  if (Object.keys(errors).length) {
+    return NextResponse.json({ ok: false, errors }, { status: 422 });
+  }
+
+  // only complete messages count towards the limit: typing mistakes must not
+  // lock a person out
   const ip =
     request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
     request.headers.get("x-real-ip") ||
@@ -130,10 +136,6 @@ export async function POST(request: Request) {
       { ok: false, error: "That's a few messages in a short time — try again shortly." },
       { status: 429, headers: { "Retry-After": "600" } },
     );
-  }
-
-  if (Object.keys(errors).length) {
-    return NextResponse.json({ ok: false, errors }, { status: 422 });
   }
 
   // min-time — a real person cannot fill four fields and submit in under 2s
