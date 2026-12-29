@@ -42,14 +42,12 @@ import plan_v16_ground from "@/assets/plans/v16-ground.webp";
 import plan_v16_lower from "@/assets/plans/v16-lower.webp";
 import plan_v17_ground from "@/assets/plans/v17-ground.webp";
 import plan_v17_lower from "@/assets/plans/v17-lower.webp";
-import photo_amenities_night from "@/assets/photos/amenities-night.jpg";
 import photo_balcony from "@/assets/photos/balcony.jpg";
-import photo_contact_court from "@/assets/photos/contact-court.jpg";
-import photo_contact_map from "@/assets/photos/contact-map.jpg";
 import photo_courtyard from "@/assets/photos/courtyard.jpg";
 import photo_dilijan_aerial from "@/assets/photos/dilijan-aerial.jpg";
 import photo_dilijan_forest from "@/assets/photos/dilijan-forest.jpg";
 import photo_facade from "@/assets/photos/facade.jpg";
+import photo_four_places from "@/assets/photos/four-places.jpg";
 import photo_half_stone_bath from "@/assets/photos/half-stone-bath.jpg";
 import photo_half_stone_bedroom from "@/assets/photos/half-stone-bedroom.jpg";
 import photo_half_stone_kitchen from "@/assets/photos/half-stone-kitchen.jpg";
@@ -57,12 +55,7 @@ import photo_hero_day from "@/assets/photos/hero-day.jpg";
 import photo_hero_night from "@/assets/photos/hero-night.jpg";
 import photo_hero_sky from "@/assets/photos/hero-sky.jpg";
 import photo_homes_tail_colonnade from "@/assets/photos/homes-tail-colonnade.jpg";
-import photo_homes_tile_ararat from "@/assets/photos/homes-tile-ararat.jpg";
-import photo_homes_tile_living from "@/assets/photos/homes-tile-living.jpg";
-import photo_homes_tile_pergola from "@/assets/photos/homes-tile-pergola.jpg";
-import photo_inter_bedroom from "@/assets/photos/inter-bedroom.jpg";
-import photo_inter_dining from "@/assets/photos/inter-dining.jpg";
-import photo_inter_kitchen from "@/assets/photos/inter-kitchen.jpg";
+import photo_house_dusk from "@/assets/photos/house-dusk.jpg";
 import photo_interior_bath from "@/assets/photos/interior-bath.jpg";
 import photo_interior_bedroom from "@/assets/photos/interior-bedroom.jpg";
 import photo_interior_kitchen from "@/assets/photos/interior-kitchen.jpg";
@@ -83,11 +76,8 @@ import photo_pine_3_bedroom from "@/assets/photos/pine-3-bedroom.jpg";
 import photo_pine_3_kitchen from "@/assets/photos/pine-3-kitchen.jpg";
 import photo_pine_7_kitchen from "@/assets/photos/pine-7-kitchen.jpg";
 import photo_pine_7_living from "@/assets/photos/pine-7-living.jpg";
-import photo_place_complex from "@/assets/photos/place-complex.jpg";
-import photo_place_garden from "@/assets/photos/place-garden.jpg";
-import photo_place_terrace from "@/assets/photos/place-terrace.jpg";
 import photo_pool from "@/assets/photos/pool.jpg";
-import photo_pull_villa from "@/assets/photos/pull-villa.jpg";
+import photo_quote_villa from "@/assets/photos/quote-villa.jpg";
 import photo_saryan_c12_bath from "@/assets/photos/saryan-c12-bath.jpg";
 import photo_saryan_c12_bedroom from "@/assets/photos/saryan-c12-bedroom.jpg";
 import photo_saryan_c12_kitchen from "@/assets/photos/saryan-c12-kitchen.jpg";
@@ -98,11 +88,7 @@ import photo_shore_t2_kitchen from "@/assets/photos/shore-t2-kitchen.jpg";
 import photo_stair from "@/assets/photos/stair.jpg";
 import photo_terrace from "@/assets/photos/terrace.jpg";
 import photo_tsaghkadzor_slope from "@/assets/photos/tsaghkadzor-slope.jpg";
-import photo_type_balcony from "@/assets/photos/type-balcony.jpg";
-import photo_type_courtyard from "@/assets/photos/type-courtyard.jpg";
-import photo_type_garden from "@/assets/photos/type-garden.jpg";
 import photo_valley from "@/assets/photos/valley.jpg";
-import photo_views_terrace from "@/assets/photos/views-terrace.jpg";
 import photo_yerevan_day from "@/assets/photos/yerevan-day.jpg";
 import photo_yerevan_night from "@/assets/photos/yerevan-night.jpg";
 
@@ -145,14 +131,12 @@ export const plans: Record<string, StaticImageData> = {
 };
 
 export const photos: Record<string, StaticImageData> = {
-  "amenities-night": photo_amenities_night,
   "balcony": photo_balcony,
-  "contact-court": photo_contact_court,
-  "contact-map": photo_contact_map,
   "courtyard": photo_courtyard,
   "dilijan-aerial": photo_dilijan_aerial,
   "dilijan-forest": photo_dilijan_forest,
   "facade": photo_facade,
+  "four-places": photo_four_places,
   "half-stone-bath": photo_half_stone_bath,
   "half-stone-bedroom": photo_half_stone_bedroom,
   "half-stone-kitchen": photo_half_stone_kitchen,
@@ -160,12 +144,7 @@ export const photos: Record<string, StaticImageData> = {
   "hero-night": photo_hero_night,
   "hero-sky": photo_hero_sky,
   "homes-tail-colonnade": photo_homes_tail_colonnade,
-  "homes-tile-ararat": photo_homes_tile_ararat,
-  "homes-tile-living": photo_homes_tile_living,
-  "homes-tile-pergola": photo_homes_tile_pergola,
-  "inter-bedroom": photo_inter_bedroom,
-  "inter-dining": photo_inter_dining,
-  "inter-kitchen": photo_inter_kitchen,
+  "house-dusk": photo_house_dusk,
   "interior-bath": photo_interior_bath,
   "interior-bedroom": photo_interior_bedroom,
   "interior-kitchen": photo_interior_kitchen,
@@ -186,11 +165,8 @@ export const photos: Record<string, StaticImageData> = {
   "pine-3-kitchen": photo_pine_3_kitchen,
   "pine-7-kitchen": photo_pine_7_kitchen,
   "pine-7-living": photo_pine_7_living,
-  "place-complex": photo_place_complex,
-  "place-garden": photo_place_garden,
-  "place-terrace": photo_place_terrace,
   "pool": photo_pool,
-  "pull-villa": photo_pull_villa,
+  "quote-villa": photo_quote_villa,
   "saryan-c12-bath": photo_saryan_c12_bath,
   "saryan-c12-bedroom": photo_saryan_c12_bedroom,
   "saryan-c12-kitchen": photo_saryan_c12_kitchen,
@@ -201,11 +177,7 @@ export const photos: Record<string, StaticImageData> = {
   "stair": photo_stair,
   "terrace": photo_terrace,
   "tsaghkadzor-slope": photo_tsaghkadzor_slope,
-  "type-balcony": photo_type_balcony,
-  "type-courtyard": photo_type_courtyard,
-  "type-garden": photo_type_garden,
   "valley": photo_valley,
-  "views-terrace": photo_views_terrace,
   "yerevan-day": photo_yerevan_day,
   "yerevan-night": photo_yerevan_night,
 };

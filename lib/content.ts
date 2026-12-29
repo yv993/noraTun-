@@ -10,7 +10,7 @@
 // footer. Every word, name and photograph below is ours.
 import type { StaticImageData } from "next/image";
 
-// Photography: licensed-free Unsplash, downloaded once into assets/photos so
+// Photography: free stock and computer-made pictures, kept in assets/photos so
 // static imports give real dimensions + automatic blur placeholders.
 import phHeroSky from "@/assets/photos/hero-sky.jpg";
 import phHeroNight from "@/assets/photos/hero-night.jpg";
@@ -24,28 +24,21 @@ import phInteriorBath from "@/assets/photos/interior-bath.jpg";
 import phBalcony from "@/assets/photos/balcony.jpg";
 import phCourtyard from "@/assets/photos/courtyard.jpg";
 import phTailColonnade from "@/assets/photos/homes-tail-colonnade.jpg";
-import phTilePergola from "@/assets/photos/homes-tile-pergola.jpg";
-import phTileLiving from "@/assets/photos/homes-tile-living.jpg";
-import phTileArarat from "@/assets/photos/homes-tile-ararat.jpg";
+import phHalfStoneKitchen from "@/assets/photos/half-stone-kitchen.jpg";
 import phPool from "@/assets/photos/pool.jpg";
-import phPlaceGarden from "@/assets/photos/place-garden.jpg";
-import phPlaceTerrace from "@/assets/photos/place-terrace.jpg";
-import phPlaceComplex from "@/assets/photos/place-complex.jpg";
-import phPullVilla from "@/assets/photos/pull-villa.jpg";
-import phTypeBalcony from "@/assets/photos/type-balcony.jpg";
-import phTypeCourtyard from "@/assets/photos/type-courtyard.jpg";
-import phTypeGarden from "@/assets/photos/type-garden.jpg";
-import phAmenNight from "@/assets/photos/amenities-night.jpg";
-import phViewsTerrace from "@/assets/photos/views-terrace.jpg";
+import phLanding from "@/assets/photos/komitas-p7-landing.jpg";
+import phWhiteHouse from "@/assets/photos/yerevan-day.jpg";
+import phQuoteVilla from "@/assets/photos/quote-villa.jpg";
+import phShoreKitchen from "@/assets/photos/shore-t2-kitchen.jpg";
+import phHouseNight from "@/assets/photos/house-dusk.jpg";
 import phDilijanAerial from "@/assets/photos/dilijan-aerial.jpg";
-import phInterKitchen from "@/assets/photos/inter-kitchen.jpg";
-import phInterDining from "@/assets/photos/inter-dining.jpg";
-import phInterBedroom from "@/assets/photos/inter-bedroom.jpg";
+import phGalKitchen from "@/assets/photos/orran-b2-kitchen.jpg";
+import phGalLiving from "@/assets/photos/pine-7-living.jpg";
+import phGalBedroom from "@/assets/photos/orran-b2-bedroom.jpg";
 import phFacade from "@/assets/photos/facade.jpg";
 import phStair from "@/assets/photos/stair.jpg";
 import phTerrace from "@/assets/photos/terrace.jpg";
-import phContactMap from "@/assets/photos/contact-map.jpg";
-import phContactCourt from "@/assets/photos/contact-court.jpg";
+import phFourPlaces from "@/assets/photos/four-places.jpg";
 import phValley from "@/assets/photos/valley.jpg";
 
 export const brand = {
@@ -110,8 +103,8 @@ export const hero = {
 // 2 · ARC — the brand arc: a label, a running line, and the section promise.
 export const arc = {
   region: ["ARMENIAN", "HIGHLAND"],
-  running: "A HOUSE TO LIVE IN — TO COME BACK TO, YEAR AFTER YEAR",
-  promise: ["THREE REASONS", "TO CHOOSE", "NORATUN"],
+  running: "FOUR PLACES, FOUR KINDS OF MORNING",
+  promise: ["WHAT WE ASK", "OF EVERY", "HOUSE"],
   // the ring of circular text behind the promise; its word-spacing spreads
   // apart as the dome band arrives
   ring: "A NEW HOUSE · NORATUN · A NEW HOUSE · NORATUN ·",
@@ -140,7 +133,7 @@ export const sky = {
 // of copy beneath. The three answers to "why here" live on as the three
 // slides. Kicker stays fixed.
 export const place = {
-  label: "The concept",
+  label: "How we plan",
   // Two seconds, asked for directly. It was 6000 because 2000 leaves no time
   // to read the line under the frame — the copy is ~120 characters and two
   // seconds is under half a comfortable reading pass. That is a real cost and
@@ -154,36 +147,36 @@ export const place = {
   play: "Play the slideshow",
   slides: [
     {
-      title: "BOUTIQUE CONCEPT",
-      img: phPlaceGarden,
-      alt: "A garden lounge among lavender and roses — two bouclé armchairs and a stone table set with olives and drinks",
-      copy: "A small gated community of houses and apartments, designed around privacy, wellbeing and an unhurried way of living.",
+      title: "SMALL ON PURPOSE",
+      img: phCourtyard,
+      alt: "Stone steps climbing through clipped hedges and ivy beside a residential block",
+      copy: "Seventeen homes across the whole country. Few enough that every neighbour ends up with a name, not a door number.",
     },
     {
-      title: "REAL-LIFE LOCATION",
-      img: phPlaceTerrace,
-      alt: "A stone terrace under bougainvillea, looking out over the town to the sea",
-      copy: "Between Dilijan's forests, Sevan's shore and the slopes above Tsaghkadzor, an hour from Yerevan: seclusion within easy reach of the best of Armenian life.",
+      title: "NEVER FAR OUT",
+      img: phValley,
+      alt: "A highland valley under afternoon light, forest in front and snow on the far ridge",
+      copy: "Forest, shore or slope, and still back in Yerevan for a school run, a doctor or a late dinner.",
     },
     {
-      title: "BUILT TO STAY",
-      img: phPlaceComplex,
-      alt: "Terraced stone houses stepping up a hillside, their balconies hung with flowers, hot-air balloons over the old town",
+      title: "READY FOR WINTER",
+      img: phHalfStoneKitchen,
+      alt: "A kitchen in walnut and green with a veined stone island on a polished floor",
       copy: "Local tuff and basalt, timber cut and dried in country, deep-set windows and walls thick enough to keep the winters out.",
     },
   ],
-  kicker: ["Designed as a street,", "not a block"],
+  kicker: ["Small enough", "to know by name"],
 };
 
 // 4 · THE PULL — after the concept screen, the estate full-bleed, its sky
 // running on from the blue above, and the architecture team's line set
 // large in white over the pool, with the credit beneath.
 export const pull = {
-  img: phPullVilla,
-  alt: "A stone villa hung with bougainvillea beside a long pool, palms and cypresses against a pale evening sky",
+  img: phQuoteVilla,
+  alt: "A long stone-and-timber villa beside a pool, wisteria along its balcony and palms against a plain pale sky",
   quote:
-    "Instead of corridors, paths connect the houses — so an address at Noratun feels closer to a small street than to a building.",
-  by: "Architecture team",
+    "Walk the whole place before the coffee goes cold. If you cannot, it is too big for us.",
+  by: "Our rule of size",
   of: "Noratun",
 };
 
@@ -215,13 +208,13 @@ export const map = {
   // GOLDEN / MILE
   intro: ["THE", "ROAD", "HOME"],
   introCountry: "ARMENIA",
-  introImg: phPlaceTerrace,
+  introImg: phLanding,
   introImgAlt:
-    "A stone terrace under bougainvillea, looking out over the town to the sea",
+    "A bright landing with one glass wall, opening to a timber terrace with potted agaves",
   introCta: "View available homes",
-  introHead: "BETWEEN THE CAPITAL AND THE LAKE",
+  introHead: "AN HOUR AND A HALF, DOOR TO DOOR",
   introCopy:
-    "Ninety minutes of road covers all four places. Forest, water and slope on one side of it, and the city on the other — near enough that nobody has to choose between them.",
+    "One road joins the city, the slope, the shore and the forest. Leave after work on Friday and the kettle is on before dark.",
   // panel 3 — the route itself
   pathLabel: "The road home",
   img: phValley,
@@ -256,8 +249,8 @@ export const collections: Collection[] = [
     bedrooms: "1 — 3",
     area: "48 — 140 m²",
     copy: "Kentron and Arabkir addresses in tuff-faced buildings, most with a closed balcony deep enough to eat on.",
-    img: phTypeBalcony,
-    alt: "A city terrace under a flowering pergola, cushioned seating and potted agaves, the rooftops and the sea beyond",
+    img: phTerrace,
+    alt: "A planted roof terrace with a long cushioned bench, the city rising behind it",
   },
   {
     slug: "dilijan-houses",
@@ -266,8 +259,8 @@ export const collections: Collection[] = [
     bedrooms: "3 — 4",
     area: "160 — 260 m²",
     copy: "Detached houses inside the national park boundary, timber and stone, each with its own treeline and no house in view.",
-    img: phTypeCourtyard,
-    alt: "A walled courtyard with a young tree over a stone bench, white gravel, a rattan chair and vines spilling down the walls",
+    img: phDilijanForest,
+    alt: "Pine forest climbing a ridge at sundown",
   },
   {
     slug: "sevan-residences",
@@ -276,8 +269,8 @@ export const collections: Collection[] = [
     bedrooms: "2 — 4",
     area: "120 — 210 m²",
     copy: "Low residences set back from the shore road, every main room turned to the water and the light coming off it.",
-    img: phTypeGarden,
-    alt: "A stone house with pergolas of bougainvillea over a lawn, a teak lounge and a bowl of pomegranates on the table",
+    img: phShoreKitchen,
+    alt: "A pale kitchen and dining table along a wall of tall windows",
   },
   {
     slug: "tsaghkadzor-chalets",
@@ -293,11 +286,11 @@ export const collections: Collection[] = [
 ];
 
 export const collectionsIntro = {
-  running: "A HOUSE TO LIVE IN — TO COME BACK TO, YEAR AFTER YEAR",
+  running: "CITY, FOREST, LAKE OR SLOPE",
   lines: [
-    "HOMES RUN FROM 48 TO 300 SQUARE METRES,",
-    "SO THE SAME STANDARD REACHES A FIRST FLAT",
-    "AND A HOUSE MEANT FOR THREE GENERATIONS.",
+    "FROM A FIRST FLAT OF 48 M²",
+    "TO A HOUSE OF 300 M² WITH",
+    "ROOM FOR GRANDCHILDREN.",
   ],
 };
 
@@ -312,61 +305,61 @@ export const amenities = {
   items: [
     {
       label: "Closed courtyard",
-      x: "24%",
-      y: "57%",
+      x: "18%",
+      y: "66%",
       note: "Gated, planted, and a place a child can be let out into.",
     },
     {
       label: "Water that works",
       x: "50%",
-      y: "80%",
+      y: "84%",
       note: "Storage and pressure sized for the whole building, not the ground floor.",
     },
     {
       label: "Winter access",
-      x: "58%",
+      x: "83%",
       y: "62%",
       note: "A road that is cleared before the first car has to leave.",
     },
     {
       label: "Heat that holds",
-      x: "85%",
-      y: "58%",
+      x: "50%",
+      y: "57%",
       note: "Underfloor throughout, and walls insulated for a highland winter.",
     },
     {
       label: "Parking and charging",
-      x: "6%",
-      y: "56%",
+      x: "9%",
+      y: "52%",
       note: "One space per home, conduit run for a charger whether or not you want one now.",
     },
     {
       label: "Fibre",
-      x: "44%",
-      y: "32%",
+      x: "62%",
+      y: "38%",
       note: "Two providers to the door, so working from the house is not a gamble.",
     },
   ],
   // the one photograph the desktop screen keys its list to; each item's
   // x/y above is where its label floats on this picture
-  img: phAmenNight,
-  alt: "The grounds at dusk — a lit pool between stone houses hung with bougainvillea, palms and cypresses against a deep blue sky, a couple on a terrace by a small pool",
+  img: phHouseNight,
+  alt: "A long low house at dusk, its rooms lit, seen across a glowing pool",
   // the statement set large, bottom left
   statement:
     "What comes with the address is settled before the first family moves in: courtyard, water, road, heat, parking, fibre.",
-  cta: "Book a call now",
+  cta: "Ask what is included",
 };
 
 // 9 · INTERIORS — the reference's "space to live in" chapter.
 export const interiors = {
-  title: ["THE", "ROOMS", "YOU"],
-  script: "live in",
+  title: ["WARM", "BEFORE", "YOU"],
+  script: "arrive",
   // the chapter's statement, set staggered in the condensed didone — the
   // first line stepped in, the rest flush
   statement: [
-    "EVERY DETAIL WAS CHOSEN TO MAKE",
-    "HOMES THAT FEEL CALM, CLEAR AND",
-    "EFFORTLESS TO LIVE IN",
+    "THE HEATING IS ON. BRING",
+    "THE BIG TABLE, THE BOOKS",
+    "AND EVERYONE YOU LOVE",
   ],
   copy: "Handed over finished, not “ready for finishing”: floors laid, kitchen fitted, bathrooms tiled, doors hung. What is left for the owner is furniture and opinion.",
   standard: [
@@ -405,16 +398,16 @@ export const interiors = {
   // renders of the rooms as they are handed over, and one photograph
   gallery: [
     {
-      src: phInterKitchen,
-      alt: "An open kitchen and dining room in pale oak and stone, the sliding doors folded back to a planted terrace",
+      src: phGalKitchen,
+      alt: "A white kitchen with a dark stone island and a dining table by the terrace doors",
     },
     {
-      src: phInterDining,
-      alt: "A dining room panelled in walnut under a double-height ceiling, opening to a terrace with low seating and olive trees",
+      src: phGalLiving,
+      alt: "An open living room, dining table and concrete kitchen island beside a shaded terrace",
     },
     {
-      src: phInterBedroom,
-      alt: "A bedroom opening to a terrace under flowering bougainvillea, the town and the water beyond",
+      src: phGalBedroom,
+      alt: "A timber-lined bedroom with a wall of glass onto a small planted deck",
     },
     {
       src: phInteriorLiving,
@@ -429,10 +422,10 @@ export const architecture = {
   // the sequence's single photograph: its two frames each window their own
   // slice of it, so closing the gap between them makes the picture whole
   frame: {
-    src: phPlaceComplex,
-    alt: "Terraced stone houses stepping up a hillside, balconies hung with wisteria and bougainvillea over planted gardens and water",
+    src: phWhiteHouse,
+    alt: "A white two-storey house with deep terraces behind a long pool",
   },
-  copy: "Contemporary lines, local stone, and a roofline that does not argue with the ridge behind it.",
+  copy: "A deep overhang for August, a wall that holds heat for January, and a roofline that does not argue with the ridge behind it.",
   images: [
     { src: phStair, alt: "A cream plaster stair rising into soft light" },
     {
@@ -462,18 +455,18 @@ export const architecture = {
 // its own rate; then the picture pulls back into a frame and the wine field
 // opens on all four sides, carrying on into the call and the footer.
 export const views = {
-  title: ["PERFECT", "LAKE VIEWS"],
-  sub: "From every terrace",
+  title: ["WATER BEFORE", "BREAKFAST"],
+  sub: "The Sevan homes",
   cta: "View available homes",
-  img: phViewsTerrace,
-  alt: "A terrace under a bougainvillea pergola — a laid table and low seating, the town and the water beyond",
+  img: phSevanLake,
+  alt: "A wooden jetty reaching into a still blue lake with forest on the far shore",
 };
 
 // 11 · CTA — book a call.
 export const cta = {
-  lines: ["A CALL IS ENOUGH", "TO KNOW WHICH"],
-  script: "of the four",
-  tail: "SUITS YOU",
+  lines: ["TELL US WHO", "IS MOVING IN,"],
+  script: "we will say",
+  tail: "WHERE TO LOOK",
   copy: "Fifteen minutes on the phone settles more than a week of listings: which of the four places fits how you actually live, how much house you need there, and which home to look at first.",
   button: "Book a call",
   img: phTerrace,
@@ -489,7 +482,7 @@ export const cta = {
 // drift out of step with the footer that repeats them.
 export const contact = {
   title: "CONTACT US",
-  lead: "A short conversation is enough to settle which of the addresses fits how you actually live — a first home, a second one for the summer, or somewhere to put the winters.",
+  lead: "Tell us who will live there and in which months. It says more than a budget, and it usually leaves two homes worth driving out to see.",
   columns: [
     {
       label: "Write us",
@@ -513,8 +506,8 @@ export const contact = {
   ],
   hours: "Daily 09:00 – 19:00",
   map: {
-    img: phContactMap,
-    alt: "A site plan of the estate and the town around it — the houses stepping down their own hillside, the roads and the roundabouts that reach them, and the water along the foot of the drawing",
+    img: phFourPlaces,
+    alt: "A sketch map: one road runs from Yerevan past Tsaghkadzor to Sevan, on the lake, and over to Dilijan",
     label: "Sales office",
     // The plate that sits over the drawing, with the seal on its right and a
     // pointer under it aimed at the office's own block.
@@ -526,20 +519,14 @@ export const contact = {
     // x/y are percentages of the map band, not of the plate.
     // Positions are chosen against the drawing AND against the plate: Pine
     // lane began at 47/46, directly under the plate, and was invisible.
-    pins: [
-      { label: ["Orran", "court"], x: 21, y: 21 },
-      { label: ["Pine", "lane"], x: 44, y: 62 },
-      { label: ["Saryan", "court"], x: 16, y: 66 },
-      { label: ["Shore", "terrace"], x: 71, y: 72 },
-    ],
   },
   // The courtyard, after the plan: the drawing says where, this says what it
   // is like to be there. It carries the same arrival and drift as every other
   // photograph on the site, then the footer runs on underneath.
   court: {
-    img: phContactCourt,
-    alt: "A walled courtyard in pale stone — a low built-in sofa under bougainvillea spilling over the parapet, a young tree in white gravel, a brass lantern on the wall and a stone water basin beside a cane chair",
-    caption: "The courtyard",
+    img: phBalcony,
+    alt: "A planted balcony with a cushioned sofa and flowering pots",
+    caption: "A balcony in May",
   },
 };
 
@@ -748,11 +735,11 @@ export const homesPage = {
   // the reference opens its listing page with three intro blocks; these are ours
   intro: [
     {
-      title: "Boutique by count",
+      title: "The whole list",
       copy: "Seventeen homes and no more. The list you are reading is the whole of it, short enough to read in one sitting.",
     },
     {
-      title: "Built to stay",
+      title: "Ready for winter",
       copy: "Local tuff and basalt, timber cut and dried in country, deep-set windows. Nothing is finished in a material that looks tired in five winters.",
     },
     {
@@ -801,8 +788,8 @@ export const homesPage = {
     // opens a brochure; ours opens the study sheet itself.
     sheet: "Sheet",
     sheetTitle: (name: string) => `Open the study sheet for ${name} (JPEG)`,
-    similar: "Similar options",
-    similarSub: ["Other homes", "that might suit you"],
+    similar: "Also worth a look",
+    similarSub: ["Close to this one", "in size or place"],
     viewAll: "View all",
     // the closing band. The one-pager closes on the lake; a home's page
     // closes on the list, which is true wherever the home is.
@@ -837,17 +824,17 @@ export const homesPage = {
   // card, one after the ninth, one after the fourteenth.
   tiles: [
     {
-      img: phTilePergola,
-      alt: "A stone house behind a pergola thick with bougainvillea, its sliding doors open to a shaded seating area, with a table laid under the vine and lavender along the path",
+      img: phHalfStoneKitchen,
+      alt: "A kitchen in walnut and green with a veined stone island on a polished floor",
     },
     {
-      img: phTileLiving,
-      alt: "A double-height living room in concrete and oak, curtains drawn back from a full-height window onto a planted terrace with the wooded slope beyond",
+      img: phGalLiving,
+      alt: "An open living room, dining table and concrete kitchen island beside a shaded terrace",
     },
     {
-      img: phTileArarat,
+      img: phLanding,
       alt:
-        "A terrace under a bougainvillea pergola at sundown, a table laid beside the olives, and Ararat with the monastery on its foothill through the open sliding doors",
+        "A bright landing with one glass wall, opening to a timber terrace with potted agaves",
     },
   ],
   tail: {
