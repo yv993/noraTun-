@@ -9,6 +9,7 @@ import "./globals.css";
 import Analytics from "@/components/Analytics";
 import Chrome from "@/components/Chrome";
 import Telemetry from "@/components/Telemetry";
+import ScriptsOn from "@/components/ScriptsOn";
 import SmoothScroll from "@/components/SmoothScroll";
 import { abs, site } from "@/lib/site";
 
@@ -110,8 +111,14 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  // .js before first paint gates motion-only CSS away from no-JS visitors
-  const jsFlag = `document.documentElement.classList.add('js');`;
+  // .js before first paint gates motion-only CSS away from no-JS visitors.
+  // It is a promise made before any script file has arrived, so it is taken
+  // back if the page never starts: otherwise the sections that need scripts
+  // replace the plain ones and never fill. Two looks, because a browser holds
+  // this line until the stylesheet is in, and a file can fail before that: at
+  // once when one of our files fails, and 3 s after everything has loaded or
+  // failed. ScriptsOn sets data-on when React starts, which ends the watch.
+  const jsFlag = `(function(d){function off(){d.hasAttribute('data-on')||d.classList.remove('js')}d.classList.add('js');addEventListener('error',function(e){var t=e.target;/\\/_next\\//.test((t&&t.tagName==='SCRIPT'?t.src:e.filename)||'')&&off()},true);addEventListener('load',function(){setTimeout(off,3000)})})(document.documentElement);`;
 
   // a WebSite, not a RealEstateAgent: there is no agency to hand to a search
   // engine as a real business with a phone and an address
@@ -142,6 +149,7 @@ export default function RootLayout({
         <a href="#main" className="n-skip">
           Skip to content
         </a>
+        <ScriptsOn />
         <SmoothScroll />
         <Telemetry />
         {/* the chrome is a banner OUTSIDE main: rendered inside it, "Skip to
