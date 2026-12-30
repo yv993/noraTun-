@@ -12,7 +12,7 @@ import { deviceSizes, imageSizes } from "@/scripts/picture-widths.mjs";
 describe("pictureLoader", () => {
   it("gives every plan and photo a ready-made file, never the conversion address", () => {
     const all = [...Object.entries(plans), ...Object.entries(photos)];
-    expect(all.length).toBeGreaterThan(80);
+    expect(all.length).toBeGreaterThan(90);
     for (const [name, img] of all) {
       expect(pictureLoader({ src: img.src, width: 1080 })).toBe(`/pics/${name}-1080.webp?v=1a2b3c4d`);
       expect(existsSync(`assets/plans/${name}.webp`) || existsSync(`assets/photos/${name}.jpg`)).toBe(true);

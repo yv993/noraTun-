@@ -7651,6 +7651,9 @@ html:not(.js) .n-loc__card {
   .n-ct__map {
     aspect-ratio: 4 / 5;
   }
+  .n-ct__map figcaption {
+    right: var(--gutter);
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .n-ct__ch {
@@ -7666,9 +7669,8 @@ html:not(.js) .n-loc__card {
    travels yPercent -3.6 -> 3.6 while these travel -1.2 -> 1.2, a third as
    far, on the same trigger and the same scrub. That difference is what makes
    them read as sitting above the plan rather than printed on it.
-   The place names are part of the drawing itself (scripts/place-pictures.mjs).
-   The plate stands on Yerevan: 36.8% across the drawing, which the 4:5 phone
-   crop shows at 28%. */
+   The pin labels are the exception — they name parts of the drawing, so they
+   ride with it at the drawing's own rate. */
 .n-ct__plate,
 .n-ct__rail,
 .n-ct__orb {
@@ -7677,14 +7679,11 @@ html:not(.js) .n-loc__card {
   will-change: transform;
 }
 
-/* the plate stands on its pointer, whose tip is just above the Yerevan dot.
-   Placed by its foot and a margin, never by translate: the scroll motion
-   writes transform on it and would drop the shift. */
+/* the plate, centred, with the seal on its right and a pointer beneath */
 .n-ct__plate {
-  --tip: 24px; /* the pointer, from the plate's left edge */
-  left: 36%;
-  bottom: calc(19% + 28px);
-  margin-left: calc(var(--tip) * -1);
+  left: 50%;
+  top: 42%;
+  translate: -50% -50%;
   display: flex;
   align-items: center;
   gap: 18px;
@@ -7714,7 +7713,7 @@ html:not(.js) .n-loc__card {
 .n-ct__plate::after {
   content: "";
   position: absolute;
-  left: var(--tip);
+  right: 22%;
   bottom: -9px;
   width: 18px;
   height: 10px;
@@ -7797,6 +7796,38 @@ html:not(.js) .n-loc__card {
    them barely visible. The chip is the map's own pale tint, so it reads as
    part of the drawing rather than as a box dropped on it, and it makes the
    contrast independent of where the crop lands. */
+.n-ct__pinlbl {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  translate: 0 -50%;
+  padding: 5px 8px 5px 7px;
+  border-radius: 2px;
+  background: color-mix(in srgb, #ffffff 52%, var(--lake));
+  color: var(--navy);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  pointer-events: none;
+  will-change: transform;
+}
+.n-ct__pinlbl i {
+  flex: none;
+  width: 5px;
+  height: 5px;
+  margin-top: 4px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.n-ct__pinlbl b {
+  display: grid;
+  font-weight: inherit;
+}
 
 /* ---- the courtyard, after the plan -----------------------------------
    Same treatment as every other photograph on the site: the slanted blade on
@@ -7856,11 +7887,13 @@ html:not(.js) .n-loc__card {
     height: 168px;
   }
   .n-ct__plate {
-    --tip: 72px;
-    left: 26.7%;
-    bottom: calc(29.6% + 24px);
+    top: 50%;
     padding: 12px 15px;
     gap: 12px;
+  }
+  .n-ct__pinlbl {
+    font-size: 12px;
+    letter-spacing: 0.06em;
   }
   .n-ct__court {
     aspect-ratio: 4 / 5;
@@ -7870,6 +7903,7 @@ html:not(.js) .n-loc__card {
   .n-ct__plate,
   .n-ct__rail,
   .n-ct__orb,
+  .n-ct__pinlbl,
   .n-ct__court img {
     will-change: auto;
   }

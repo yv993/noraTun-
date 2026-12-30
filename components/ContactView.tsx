@@ -125,6 +125,18 @@ export default function ContactView() {
           { y: NEAR, ease: "none", scrollTrigger: track },
         );
 
+      // the pins ride at the drawing's rate, because they label the drawing.
+      // They cannot track it perfectly — the map scales as well as moves, and
+      // scaling the labels with it would grow the type — so this matches the
+      // translate and accepts a few pixels of drift from the scale.
+      const pins = el.querySelectorAll<HTMLElement>(".n-ct__pinlbl");
+      if (pins.length)
+        gsap.fromTo(
+          pins,
+          { y: -FAR },
+          { y: FAR, ease: "none", scrollTrigger: track },
+        );
+
       // ---- THE COURTYARD -------------------------------------------------
       // the site's own photograph treatment: the slanted blade on arrival,
       // then a slow drift. Parked only if it is still below the reveal line,
@@ -266,6 +278,24 @@ export default function ContactView() {
             sizes="100vw"
             priority
           />
+          {/* the drawing's own labels — these ride WITH the map, because they
+              name parts of it */}
+          {contact.map.pins.map((p) => (
+            <span
+              className="n-ct__pinlbl"
+              key={p.label.join(" ")}
+              style={{ left: `${p.x}%`, top: `${p.y}%` }}
+              aria-hidden="true"
+            >
+              <i />
+              <b>
+                {p.label.map((l) => (
+                  <span key={l}>{l}</span>
+                ))}
+              </b>
+            </span>
+          ))}
+
           <figcaption className="n-ct__plate" data-slow>
             <span className="n-ct__plate__t">
               <b>{contact.map.plate.label}</b>
